@@ -1,0 +1,22 @@
+// Opens the real page in a headless browser and waits until the city is built.
+import { chromium } from 'playwright';
+import { serve } from './serve.mjs';
+const server = await serve(5181), errors = [];
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 600 } });
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  page.on('request', r => /^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:5181/') && errors.push('request to another site: ' + r.url()));
+  await page.addInitScript(() => { window.__stop = 1; }); // no draw loop: runners have no GPU
+  await page.goto('http://127.0.0.1:5181/');
+  await page.waitForFunction(() => window.__b || document.querySelector("#lt")?.textContent.includes("could not start"), null, { timeout: 180000 });
+  const msg = await page.evaluate(() => window.__b ? "" : document.querySelector("#lt").textContent);
+  if (msg) throw new Error(msg);
+  const n = await page.evaluate(() => { const b = __b; for (const id of ['jhumka', 'junction', 'kcmt']) { b.openP(b.P.find(p => p[0] === id)); b.fin(); b.frame(.02); } return b.P.length; });
+  if (errors.length) throw new Error(errors.join('\n'));
+  console.log(`The city opens without errors, ${n} places`);
+} catch (e) {
+  console.error('x ' + e.message + (errors.length ? '\n' + errors.join('\n') : ''));
+  process.exitCode = 1;
+} finally { await browser.close(); server.close(); }

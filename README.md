@@ -1,0 +1,31 @@
+# बरेली, Bareilly in 3D
+
+An interactive 3D map of Bareilly: real streets, 245,000 houses at their real positions, 25 landmarks, trains on the real tracks, day, evening and night, and sound.
+
+**Live:** https://bareilly.prahladsingh.in
+
+![Jhumka Tiraha in 3D](public/og.jpg)
+
+## Run it
+
+```bash
+npm start
+```
+
+Open http://localhost:5180. No install is needed, only Node.
+
+## Files
+
+| Path | What |
+|---|---|
+| `public/index.html` | The whole app: scene, landmarks, trains, animals, sound |
+| `public/city.json` | Streets, houses, railway tracks and place positions |
+| `public/vendor`, `public/fonts` | Three.js and Baloo 2, served from this site |
+| `scripts` | Local server and tests (`npm ci`, `npx playwright install chromium`, `npm test`) |
+| `deploy`, `DEPLOY.md` | Nginx config, update script and the VPS guide |
+
+## Credits
+
+- Streets and railways: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Houses: [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), CC BY 4.0
+- [Three.js](https://threejs.org), MIT · [Baloo 2](https://github.com/EkType/Baloo2), SIL Open Font License

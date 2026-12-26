@@ -1,0 +1,13 @@
+{
+  "name": "my-hometown-bareilly",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bareilly in 3D, a static site",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/check.mjs && node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

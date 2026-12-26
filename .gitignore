@@ -1,0 +1,7 @@
+node_modules/
+site/
+site-next/
+site-old/
+site-bad/
+*.log
+.DS_Store
