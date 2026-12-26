@@ -35,3 +35,7 @@ crackers2.mp3: Fireworks July 4, 2012 (https://freesound.org/people/daveincamas/
 crackers3.mp3: Fireworks July 4, 2012 (https://freesound.org/people/daveincamas/sounds/160614/) by daveincamas [CC0]
 bell.mp3: church_bell.mp3 (https://freesound.org/people/3bagbrew/sounds/59565/) by 3bagbrew [CC-BY]
 churchbell.mp3: Church Clock Strikes 12.wav (https://freesound.org/people/JarredGibb/sounds/219044/) by JarredGibb [CC0]
+rain1.mp3: Louisiana Rain 1.wav (https://freesound.org/people/uberhuberman/sounds/21189/) by uberhuberman [CC0]
+rain2.mp3: rain.ogg (https://freesound.org/people/thammo/sounds/54958/) by thammo [CC0]
+thunder1.mp3: thunderstorm.wav (https://freesound.org/people/raoul_slayer/sounds/101296/) by raoul_slayer [CC0]
+thunder2.mp3: thunderstorm.wav (https://freesound.org/people/raoul_slayer/sounds/101296/) by raoul_slayer [CC0]

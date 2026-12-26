@@ -7,7 +7,9 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 } });
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
-  page.on('request', r => /^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:5181/') && errors.push('request to another site: ' + r.url()));
+  page.on('request', r => /^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:5181/') && !r.url().startsWith('https://api.open-meteo.com/') && errors.push('request to another site: ' + r.url()));
+  // live weather: answer with a fixed sample, the test never leaves this machine
+  await page.route('https://api.open-meteo.com/**', r => r.fulfill({ json: { current: { temperature_2m: 21, weather_code: 63, cloud_cover: 95, precipitation: 3, visibility: 5000 } }, headers: { 'access-control-allow-origin': '*' } }));
   await page.addInitScript(() => { window.__stop = 1; }); // no draw loop: runners have no GPU
   await page.goto('http://127.0.0.1:5181/');
   await page.waitForFunction(() => window.__b || document.querySelector("#lt")?.textContent.includes("could not start"), null, { timeout: 180000 });

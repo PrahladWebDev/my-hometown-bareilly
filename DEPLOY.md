@@ -90,6 +90,17 @@ sudo certbot --nginx -d bareilly.prahladsingh.in
 
 If it asks about redirecting HTTP to HTTPS, choose redirect. Certbot adds HTTPS to that Nginx file and sets up renewal. **Don't copy `deploy/nginx.conf` over it again later**, or you lose the HTTPS part.
 
+### Live weather on a server set up before December 2026
+
+The page reads the weather from Open-Meteo, so Nginx must allow that one address. Run this once:
+
+```bash
+sudo sed -i "s|connect-src 'self';|connect-src 'self' https://api.open-meteo.com;|" /etc/nginx/sites-available/bareilly.prahladsingh.in && sudo nginx -t && sudo systemctl reload nginx
+```
+
+Without it the site still works: day, evening and night follow the real sun, but there is no rain, fog or temperature.
+
+
 ## 6. Check it
 
 On the VPS, run the script again. Now it must end with `Live: https://bareilly.prahladsingh.in`:
