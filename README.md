@@ -29,3 +29,7 @@ Open http://localhost:5180. No install is needed, only Node.
 - Streets and railways: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Houses: [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), CC BY 4.0
 - [Three.js](https://threejs.org), MIT · [Baloo 2](https://github.com/EkType/Baloo2), SIL Open Font License
+
+## Sounds
+
+The sounds are real recordings from freesound.org, CC0 or CC-BY. Names and links are in `public/sounds/credits.txt`. Keep that file, because CC-BY needs the credit.

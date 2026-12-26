@@ -1,0 +1,29 @@
+Sounds in Bareilly 3D
+
+Real recordings by the people below, shared on freesound.org and collected in the ESC-50 dataset
+(K. J. Piczak, https://github.com/karolpiczak/ESC-50). They were not recorded in Bareilly.
+Changes made: trimmed, filtered, levelled and converted to MP3.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+CC-BY: https://creativecommons.org/licenses/by/3.0/
+
+birds1.mp3: binaural-birds-06-05-2013.flac (https://freesound.org/people/dwareing/sounds/187769/) by dwareing [CC0]
+birds2.mp3: bird chirps4.wav (https://freesound.org/people/keweldog/sounds/182795/) by keweldog [CC0]
+birds3.mp3: birds_late_morning.wav (https://freesound.org/people/soundbytez/sounds/108761/) by soundbytez [CC-BY]
+wind1.mp3: winter wind 01a.aiff (https://freesound.org/people/klangfabrik/sounds/117504/) by klangfabrik [CC0]
+wind2.mp3: winter wind 01a.aiff (https://freesound.org/people/klangfabrik/sounds/117504/) by klangfabrik [CC0]
+crickets.mp3: Soft, Chilled Crickets Field Recording (https://freesound.org/people/rayjensen/sounds/202749/) by rayjensen [CC0]
+traffic.mp3: 0155 Traffic_street.wav (https://freesound.org/people/bmoreno/sounds/155130/) by bmoreno [CC-BY]
+train.mp3: Train passing by in the desert. Close recording. (California, USA) (https://freesound.org/people/felix.blume/sounds/136451/) by felix.blume [CC0]
+plane.mp3: ps_fast_flighby_01.wav (https://freesound.org/people/laribum/sounds/215447/) by laribum [CC0]
+water.mp3: rain_near_smooth.aif (https://freesound.org/people/loopbasedmusic/sounds/157487/) by loopbasedmusic [CC0]
+crow1.mp3: crow.wav (https://freesound.org/people/nigelcoop/sounds/75162/) by nigelcoop [CC0]
+crow2.mp3: crow 1 (https://freesound.org/people/pepv/sounds/188287/) by pepv [CC0]
+crow3.mp3: Crows_02.wav (https://freesound.org/people/Q.K./sounds/56234/) by Q.K. [CC0]
+horn1.mp3: car-horn.wav (https://freesound.org/people/krissyeliot/sounds/125520/) by krissyeliot [CC0]
+horn2.mp3: honk2.mp3 (https://freesound.org/people/genel/sounds/178402/) by genel [CC0]
+horn3.mp3: car horn 1 - 11.4.11.wav (https://freesound.org/people/toiletrolltube/sounds/179863/) by toiletrolltube [CC0]
+dog1.mp3: Dog Barks.wav (https://freesound.org/people/UnderlinedDesigns/sounds/191687/) by UnderlinedDesigns [CC0]
+dog2.mp3: Dog barking outside (https://freesound.org/people/magnus589/sounds/184575/) by magnus589 [CC0]
+cow.mp3: Cow mooing in south of France (Limousin) (https://freesound.org/people/felix.blume/sounds/163727/) by felix.blume [CC0]
+bell.mp3: church_bell.mp3 (https://freesound.org/people/3bagbrew/sounds/59565/) by 3bagbrew [CC-BY]
+churchbell.mp3: Church Clock Strikes 12.wav (https://freesound.org/people/JarredGibb/sounds/219044/) by JarredGibb [CC0]

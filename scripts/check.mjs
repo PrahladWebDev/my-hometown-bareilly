@@ -17,4 +17,11 @@ ok(houses > 200000, `city.json has only ${houses} houses`);
 ok(city.lm.jhumka && city.trk.A.length > 10, 'city.json: landmarks or railway tracks are missing');
 
 if (bad.length) { console.error(bad.map(b => 'x ' + b).join('\n')); process.exit(1); }
+{ // every sound the page asks for must be there
+  const { readFileSync: rd, statSync: st } = await import('node:fs');
+  const h = rd(new URL('../public/index.html', import.meta.url), 'utf8');
+  const names = [...h.slice(h.indexOf('BEDS={'), h.indexOf('const start=()', h.indexOf('BEDS={'))).matchAll(/'([a-z]+\d?)'/g)].map((m) => m[1]);
+  if (names.length < 20) throw Error('sound list not found');
+  for (const n of names) if (st(new URL(`../public/sounds/${n}.mp3`, import.meta.url)).size < 3000) throw Error('empty sound ' + n);
+}
 console.log(`Files are fine: ${houses} houses, ${Object.keys(city.lm).length} landmarks`);

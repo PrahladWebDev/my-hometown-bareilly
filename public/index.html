@@ -55,7 +55,7 @@ h1 small{display:block;font-size:14px;font-weight:500;margin-top:4px}
 <div id="nav" role="group" aria-label="View controls"><div class="np"><button id="nl" aria-label="Turn left"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5A7 7 0 1 1 4.2 13"/><path d="M4.4 3.6v5.2h5.2"/></svg></button><button id="nn" aria-label="Face north"><svg id="ndl" width="30" height="30" viewBox="-15 -15 30 30"><path d="M0-13L4.6 0H-4.6Z" fill="#f0b23c"/><path d="M0 13L4.6 0H-4.6Z" fill="#e8cfc0"/></svg></button><button id="nr" aria-label="Turn right"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8.5A7 7 0 1 0 17.8 13"/><path d="M17.6 3.6v5.2h-5.2"/></svg></button></div><div class="nc"><div class="np"><button id="zi" aria-label="Zoom in"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4v14M4 11h14"/></svg></button><button id="zo" aria-label="Zoom out"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14"/></svg></button></div><div class="np"><button class="tb" id="vt">Top</button><div id="tilt" role="slider" tabindex="0" aria-label="Tilt, from top view to side view" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div><button class="tb" id="vs">Side</button></div></div></div>
 <div class="bot"><div class="card" id="card" hidden><b></b><span></span></div>
 <div class="rw"><button class="ar" id="arl" aria-label="Earlier places">‹</button><div class="row" id="row"></div><button class="ar" id="arr" aria-label="More places">›</button></div>
-<div class="foot"><span>Drag to move, pinch to zoom, slider to tilt. Houses from 2023 satellite data. </span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://sites.research.google/gr/open-buildings/temporal/">Google Open Buildings, CC BY 4.0</a></div></div>
+<div class="foot"><span>Drag to move, pinch to zoom, slider to tilt. Houses from 2023 satellite data. </span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://sites.research.google/gr/open-buildings/temporal/">Google Open Buildings, CC BY 4.0</a> <a href="sounds/credits.txt" target="_blank" rel="noopener">Sound credits</a></div></div>
 <div id="load"><div><b>बरेली</b><i></i><span id="lt">Loading the city</span></div></div>
 <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
@@ -886,41 +886,37 @@ function live(dt,T,d){uT.value=(uT.value+dt)%3600;const t=uT.value;rail(dt,T);ai
  {const c=COAST.c,p=c.getPointAt(coT);COAST.v=3.5+Math.sqrt(Math.max(0,14.6-p.y)*13);coT=(coT+dt*COAST.v/COAST.L)%1;cars.forEach((q,i)=>{const u=(coT-i*2.5/COAST.L+1)%1,a=c.getPointAt(u),b=c.getTangentAt(u);q.position.set(a.x,a.y+.15,a.z);q.rotation.set(-Math.asin(b.y),Math.atan2(b.x,b.z),0,'YXZ')});for(const[q,x,z,p2]of swim)q.position.set(x+Math.sin(t*.3+p2)*1.2,.82+Math.sin(t*1.8+p2)*.07,z+Math.cos(t*.26+p2)*1)}}
 // ---- sound: everything is generated in the browser, nothing is downloaded ----
 const sb=document.createElement('button');sb.className='snd';sb.setAttribute('aria-pressed','false');sb.textContent='Sound off';document.querySelector('.tr').append(sb);
-const AU=(()=>{let c=null,on=false,mst,nz,ch={},next={},lastArr={},wasV=new Map();const now=()=>c.currentTime;
- const noise=()=>{const b=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;d[i]=w;}return b};
- const loopN=(type,f,q)=>{const s=c.createBufferSource();s.buffer=nz;s.loop=true;s.playbackRate.value=.9+Math.random()*.2;const F=c.createBiquadFilter();F.type=type;F.frequency.value=f;F.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(F);F.connect(g);g.connect(mst);s.start(0,Math.random()*2);return{g,F}};
- const pan=x=>{const p=c.createStereoPanner?c.createStereoPanner():null;if(p){p.pan.value=Math.max(-1,Math.min(1,x));p.connect(mst);return p}return mst};
- const tone=(f,t,d,v,o={})=>{const s=c.createOscillator(),g=c.createGain();s.type=o.type||'sine';s.frequency.setValueAtTime(f,t);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to,t+d*(o.k||1));if(o.vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=o.vib[0];lg.gain.value=o.vib[1];l.connect(lg);lg.connect(s.frequency);l.start(t);l.stop(t+d+.1)}g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+(o.a||.01));if(o.hold)g.gain.setValueAtTime(Math.max(.0002,v),t+d-(o.r||.1));g.gain.exponentialRampToValueAtTime(.0001,t+d);let q=s;if(o.lp){const F=c.createBiquadFilter();F.type=o.ft||'lowpass';F.frequency.value=o.lp;F.Q.value=o.q||.8;s.connect(F);q=F}q.connect(g);g.connect(o.out||mst);s.start(t);s.stop(t+d+.05)};
- const burst=(t,d,f,q,v,out,type='bandpass')=>{const s=c.createBufferSource();s.buffer=nz;const F=c.createBiquadFilter();F.type=type;F.frequency.value=f;F.Q.value=q;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(F);F.connect(g);g.connect(out||mst);s.start(t,Math.random()*2.5,d+.05)};
- const bell=(f,v,p,L=3.2)=>{const t=now()+.02,o=pan(p);[[1,1,1],[2.01,.6,.75],[2.76,.45,.55],[4.07,.28,.4],[5.43,.18,.25],[.5,.35,1.1]].forEach(([m,a,k])=>tone(f*m,t,L*k,v*a,{a:.004,out:o}))};
- const horn=(v,p,L=1.6)=>{const t=now()+.03,o=pan(p);for(const[f,a]of[[311,1],[370,.9],[466,.7],[622,.3]])tone(f,t,L,v*a*.5,{type:'sawtooth',lp:1500,a:.07,hold:1,r:.25,out:o,vib:[5,1.2]})};
- const chime=(v)=>{const t=now()+.05;[[659,0],[523,.55],[587,1.1],[392,1.65]].forEach(([f,d])=>{tone(f,t+d,1.5,v,{a:.01});tone(f*2,t+d,.9,v*.3,{a:.01})})};
- const chirp=(v,p,k)=>{const t=now()+.02,o=pan(p);if(k==1){for(let i=0;i<3+Math.random()*4;i++)tone(2600+Math.random()*1500,t+i*.11,.07,v,{to:3800+Math.random()*1200,a:.008,out:o})}else if(k==2){for(let i=0;i<2+Math.random()*2;i++)tone(780,t+i*.34,.2,v*.8,{type:'sawtooth',to:620,lp:1500,ft:'bandpass',q:2.4,a:.02,out:o,vib:[48,70]})}else if(k==3){for(let i=0;i<4;i++)tone(3100,t+i*.16,.12,v*.7,{to:2300,type:'triangle',a:.01,out:o,vib:[32,260]})}else{tone(900,t,.35,v,{to:1250,a:.05,out:o});tone(900,t+.5,.5,v,{to:1420,a:.05,out:o})}};
- const beep=(v,p)=>{const t=now()+.02,o=pan(p),f=380+Math.random()*260,n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const d=.12+Math.random()*.22;tone(f,t+i*.3,d,v,{type:'square',lp:1700,a:.01,hold:1,r:.04,out:o});tone(f*1.26,t+i*.3,d,v*.7,{type:'square',lp:1700,a:.01,hold:1,r:.04,out:o})}};
- const moo=(v,p)=>{const t=now()+.02,o=pan(p);tone(150,t,1.5,v,{type:'sawtooth',to:112,lp:560,q:3,a:.22,hold:1,r:.5,out:o,vib:[5,3]});tone(225,t,1.3,v*.35,{type:'sawtooth',to:170,lp:800,q:2,a:.25,hold:1,r:.5,out:o})};
- const bark=(v,p)=>{const t=now()+.02,o=pan(p);for(let i=0;i<2+Math.floor(Math.random()*3);i++){tone(520,t+i*.33,.14,v,{type:'sawtooth',to:240,lp:1300,q:1.6,a:.01,out:o});burst(t+i*.33,.1,1100,1.2,v*.5,o)}};
- const start=()=>{c=new(window.AudioContext||window.webkitAudioContext)();const cp=c.createDynamicsCompressor();cp.threshold.value=-16;mst=c.createGain();mst.gain.value=0;mst.connect(cp);cp.connect(c.destination);nz=noise();ch.city=loopN('lowpass',240,.4);ch.crowd=loopN('bandpass',520,.7);ch.wind=loopN('bandpass',330,.5);ch.rumble=loopN('lowpass',150,.7);ch.steel=loopN('bandpass',2100,.8);ch.jet=loopN('bandpass',620,.45);ch.jet2=loopN('lowpass',190,.6);ch.water=loopN('highpass',2300,.3);ch.cricket=(()=>{const s=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain(),g2=c.createGain();s.type='triangle';s.frequency.value=4300;l.type='square';l.frequency.value=17;lg.gain.value=.5;g2.gain.value=.5;l.connect(lg);lg.connect(g2.gain);s.connect(g2);g2.connect(g);g.gain.value=0;g.connect(mst);s.start();l.start();return{g}})()};
- const set=(n,v)=>ch[n].g.gain.setTargetAtTime(v,now(),.25),due=(k,a,b)=>{const t=now();if(next[k]===undefined)next[k]=t+Math.random()*a;if(t>=next[k]){next[k]=t+a+Math.random()*(b-a);return true}return false};
- let clk=0;
- const TB=['ghantaghar','trivati','alakhnath','pashupati','dhopa','chunna','balaji','dudh'].filter(k=>k!='ghantaghar'),WT=['pashupati','dhopa','funcity'];
- return{get on(){return on},async toggle(v){if(!c)start();on=v===undefined?!on:v;if(on)await c.resume();mst.gain.setTargetAtTime(on?1.35:0,now(),.15);sb.textContent=on?'Sound on':'Sound off';sb.setAttribute('aria-pressed',on)},
- vis(h){if(c)h?c.suspend():on&&c.resume()},state:()=>c&&{on,s:c.state,g:Object.fromEntries(Object.entries(ch).map(([k,v])=>[k,+v.g.gain.value.toFixed(3)]))},
- tick(dt,T,d,tod){if(!on||!c||c.state!='running')return;const n=tod=='night',cl=Math.max(0,1-Math.max(0,d-60)/1500),nr=Math.max(0,1-Math.max(0,d-40)/420),L_=q=>Math.hypot(L[q][0]-T.x,L[q][1]-T.z);
-  const hub=Math.max(...['ghantaghar','junction','citystn','dargah','phoenix','satellite'].map(k=>Math.max(0,1-L_(k)/420)),Math.max(0,1-Math.hypot(T.x,T.z)/3000)*.6);
-  set('city',(.05+.2*hub)*cl*(n?.5:1));set('crowd',.11*hub*nr*(n?.35:1));set('wind',.05+.09*Math.min(1,d/3000));set('cricket',n?.011*cl:0);
-  const w=Math.max(0,...WT.map(k=>1-L_(k)/130))*nr;set('water',.055*w);
-  // nearest moving train
-  const t=SND.near,nd=SND.nd,g=t?Math.max(0,1-nd/360)**1.6*Math.max(.25,Math.min(1,1.25-d/500)):0,v=t?t.v:0;set('rumble',.85*g*Math.min(1,.12+v/20));set('steel',.1*g*Math.min(1,v/18));ch.rumble.F.frequency.setTargetAtTime(95+v*6,now(),.3);
-  if(t&&g>.03&&v>1.5){clk+=v*dt;if(clk>13){clk%=13;const q=now()+.01;for(const o of[0,.075])for(const m of[0,Math.min(.28,4/v)]){burst(q+o+m,.055,240,2.2,.62*g);burst(q+o+m,.035,1500,1.6,.34*g)}}}
-  {const e=AIR.near?Math.max(0,1-AIR.nd/1500)**1.7*AIR.thr:0;set('jet',.42*e);set('jet2',.7*e);ch.jet.F.frequency.setTargetAtTime(420+AIR.thr*520,now(),.4)}
-  for(const q of TR_){if(q.park)continue;const e=Math.hypot(q.hx-T.x,q.hz-T.z),near=Math.max(0,1-e/900);if(q.dep){q.dep=0;if(near>.1)horn(.16*near,(q.hx-T.x)/500,1.3)}if(q.arr){const id=q.arr;q.arr=null;if(L_(id)<420&&d<700)chime(.07)}const nx=q.st.find(s=>s.u-q.u>0&&s.u-q.u<330);const key=nx&&q.name+nx.u;if(nx&&q.hk!==key&&q.v>4){q.hk=key;if(near>.05)horn(.2*near,(q.hx-T.x)/500,2)}}
-  const R1=()=>Math.random()*1.6-.8;
-  if(!n&&cl>.15){if(due('spar',1.1,4))chirp(.028*cl,R1(),1);if(due('crow',5,14))chirp(.05*cl,R1(),2);if(due('par',7,18))chirp(.022*cl,R1(),3);if(due('koel',16,40))chirp(.03*cl,R1(),4)}
-  if(hub*cl>.12&&due('horn',n?6:1.6,n?16:6))beep(.03*hub*cl,R1());
-  for(const k of TB){const e=L_(k);if(e<170&&d<420&&due('bell'+k,2.6,7.5)){const v2=.13*(1-e/190);bell(k=='pashupati'?880:k=='dhopa'?660:740+Math.random()*30,v2,R1()*.5);if(Math.random()<.4)setTimeout(()=>on&&bell(760,v2*.7,.2),420)}}
-  if(L_('church')<170&&d<420&&due('ch',5,9))bell(294,.16,0,5);
-  if(d<320){if(due('dog',14,38))bark(.05,R1());if(hub<.55&&due('cow',12,34))moo(.075,R1())}
-  if(L_('funcity')<170&&d<420){const e=COAST.v||0;set('steel',Math.max(.05*g,.02+.03*Math.min(1,e/16)))}}}})();
+// sound: real recordings (credits in sounds/credits.txt), loaded only when sound is turned on
+const AU=(()=>{let c=null,on=false,mst,load=null,last=0;const buf={},bed={},next={},now=()=>c.currentTime,N=64,
+ FI=Float32Array.from({length:N},(_,i)=>Math.sin(i/(N-1)*Math.PI/2)),FO=Float32Array.from(FI).reverse(),
+ BEDS={birds:['birds1','birds2','birds3'],wind:['wind1','wind2'],crickets:['crickets'],traffic:['traffic'],train:['train'],plane:['plane'],water:['water']},
+ SHOTS=['crow1','crow2','crow3','horn1','horn2','horn3','dog1','dog2','cow','bell','churchbell'];
+ const start=()=>{c=new(window.AudioContext||window.webkitAudioContext)();const cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;mst=c.createGain();mst.gain.value=0;mst.connect(cp);cp.connect(c.destination);
+  for(const k in BEDS){const g=c.createGain();g.gain.value=0;g.connect(mst);bed[k]={g,v:0,t:0,rate:1}}
+  load=Promise.all([...Object.values(BEDS).flat(),...SHOTS].map(async n=>{try{const r=await fetch('sounds/'+n+'.mp3');if(r.ok)buf[n]=await c.decodeAudioData(await r.arrayBuffer())}catch(e){}}))};
+ const set=(k,v)=>{const b=bed[k];b.v=v;b.g.gain.setTargetAtTime(v,now(),.5)};
+ // a bed is the same few clips one after another, each fading into the next
+ const feed=()=>{for(const k in bed){const b=bed[k],l=BEDS[k].filter(n=>buf[n]);if(!l.length||b.v<.002)continue;const t=now();if(b.t>t+.6)continue;const at=Math.max(b.t,t+.02),B=buf[l.length>1?l.filter(n=>n!=b.n)[Math.floor(Math.random()*(l.length-(b.n?1:0)))]:l[0]],n=l.find(q=>buf[q]==B),s=c.createBufferSource(),g=c.createGain(),L_=B.duration/b.rate,f=Math.min(.9,L_/3);s.buffer=B;s.playbackRate.value=b.rate;g.gain.setValueCurveAtTime(FI,at,f);g.gain.setValueCurveAtTime(FO,at+L_-f-.03,f);s.connect(g);g.connect(b.g);s.start(at);b.t=at+L_-f-.03;b.n=n}};
+ const shot=(n,v,p=0,rate=1)=>{const B=buf[n];if(!B||v<.01)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=B;s.playbackRate.value=rate;g.gain.value=v;s.connect(g);if(c.createStereoPanner){const q=c.createStereoPanner();q.pan.value=Math.max(-.7,Math.min(.7,p));g.connect(q);q.connect(mst)}else g.connect(mst);s.start(now()+.02);last=now()+B.duration/rate};
+ // one event at a time, with a pause after it
+ const due=(k,a,b)=>{const t=now();if(next[k]===undefined)next[k]=t+a*.4+Math.random()*(b-a);if(t<next[k]||t<last+1)return false;next[k]=t+a+Math.random()*(b-a);return true},any=a=>a[Math.floor(Math.random()*a.length)];
+ const TB=['trivati','alakhnath','pashupati','dhopa','chunna','balaji','dudh','bmandir','nmandir'].filter(k=>L[k]),WT=['pashupati','dhopa','funcity'];
+ return{get on(){return on},async toggle(v){if(!c)start();on=v===undefined?!on:v;const show=t=>{sb.textContent=t;sb.setAttribute('aria-pressed',on)};show(on?'Loading sound':'Sound off');if(on){const r=c.resume();await load;await r}mst.gain.setTargetAtTime(on?1:0,now(),.4);show(on?(Object.keys(buf).length?'Sound on':'No sound here'):'Sound off')},
+ vis(h){if(c)h?c.suspend():on&&c.resume()},state:()=>c&&{on,s:c.state,n:Object.keys(buf).length,g:Object.fromEntries(Object.entries(bed).map(([k,b])=>[k,+b.v.toFixed(3)]))},
+ tick(dt,T,d,tod){for(const q of TR_)q.dep=0;if(!on||!c||c.state!='running')return;const n=tod=='night',cl=Math.max(0,1-Math.max(0,d-60)/1500),L_=q=>Math.hypot(L[q][0]-T.x,L[q][1]-T.z);
+  const hub=Math.max(...['ghantaghar','junction','citystn','dargah','phoenix','satellite'].map(k=>Math.max(0,1-L_(k)/420)),Math.max(0,1-Math.hypot(T.x,T.z)/3000)*.5);
+  const t=SND.near,tg=t?Math.max(0,1-SND.nd/360)**1.6*Math.max(.25,Math.min(1,1.25-d/500))*Math.min(1,t.v/9):0,pg=AIR.near?Math.max(0,1-AIR.nd/1500)**1.7*AIR.thr:0,quiet=1-.75*Math.min(1,tg+pg);
+  set('birds',n?0:(.16+.3*cl)*(1-.45*hub)*quiet);set('crickets',n?(.1+.16*cl)*quiet:0);set('wind',(.05+.13*Math.min(1,d/6000))*quiet);set('traffic',.34*hub*cl*(n?.5:1)*quiet);
+  set('water',.3*Math.max(0,...WT.map(k=>1-L_(k)/110))*Math.max(0,1-Math.max(0,d-40)/420)*quiet);
+  set('train',.9*tg);if(t)bed.train.rate=Math.max(.8,Math.min(1.08,.78+t.v/70));set('plane',.95*pg);
+  feed();for(const q of TR_)q.arr=null;if(tg>.25||pg>.2)return;
+  const P_=()=>Math.random()*1.2-.6;
+  for(const k of TB){const e=L_(k);if(e<150&&d<420&&due('bell',8,18))shot('bell',.5*(1-e/190),P_()*.4,1.5+Math.random()*.08)}
+  if(L_('church')<170&&d<420&&due('church',10,18))shot('churchbell',.55);
+  if(hub>.3&&d<700&&due('horn',n?18:8,n?40:20))shot(any(['horn1','horn2','horn3']),.2*hub*cl,P_());
+  if(!n&&cl>.3&&due('crow',18,45))shot(any(['crow1','crow2','crow3']),.22*cl,P_());
+  if(d<320&&due('dog',35,90))shot(any(['dog1','dog2']),.16,P_());
+  if(d<320&&hub<.3&&!n&&due('cow',35,90))shot('cow',.22,P_())}}})();
 sb.onclick=()=>AU.toggle();document.addEventListener('visibilitychange',()=>AU.vis(document.hidden));
 move(0);live(0,new THREE.Vector3(120,0,250),3300);
 // time of day
