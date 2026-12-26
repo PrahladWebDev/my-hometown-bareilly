@@ -27,3 +27,5 @@ dog2.mp3: Dog barking outside (https://freesound.org/people/magnus589/sounds/184
 cow.mp3: Cow mooing in south of France (Limousin) (https://freesound.org/people/felix.blume/sounds/163727/) by felix.blume [CC0]
 bell.mp3: church_bell.mp3 (https://freesound.org/people/3bagbrew/sounds/59565/) by 3bagbrew [CC-BY]
 churchbell.mp3: Church Clock Strikes 12.wav (https://freesound.org/people/JarredGibb/sounds/219044/) by JarredGibb [CC0]
+moto.mp3: Motorbike Idling.wav (https://freesound.org/people/lmbubec/sounds/119455/) by lmbubec [CC0]
+motor.mp3: Car Engine Idling.wav (https://freesound.org/people/jpkweli/sounds/154758/) by jpkweli [CC0]

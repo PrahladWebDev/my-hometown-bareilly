@@ -1,6 +1,6 @@
 # बरेली, Bareilly in 3D
 
-An interactive 3D map of Bareilly: real streets, 280,000 houses at their real positions, 52 places from Bareilly to Baheri and Nawabganj, trains on the real tracks, day, evening and night, and sound.
+An interactive 3D map of Bareilly: real streets, 280,000 houses at their real positions, 55 places from Bareilly to Baheri and Nawabganj, trains on the real tracks, day, evening and night, and sound.
 
 **Live:** https://bareilly.prahladsingh.in
 
