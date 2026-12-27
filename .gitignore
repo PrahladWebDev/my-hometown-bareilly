@@ -5,3 +5,4 @@ site-old/
 site-bad/
 *.log
 .DS_Store
+data/

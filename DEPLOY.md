@@ -101,6 +101,19 @@ sudo sed -i "s|connect-src 'self';|connect-src 'self' https://api.open-meteo.com
 Without it the site still works: day, evening and night follow the real sun, but there is no rain, fog or temperature.
 
 
+### Unique visitor count (once)
+
+```bash
+bash /var/www/projects/my-hometown-bareilly/deploy/setup-visits.sh
+```
+
+It asks for your sudo password, adds two small addresses to this site's Nginx file, tests Nginx before reloading (and undoes the change if the test fails), and adds one cron line. It also does the live weather step above if that is still missing. No app stays running.
+
+- Each browser is counted once with a random number. No IP address or name is kept.
+- The same person on a phone and a laptop counts as 2. Clearing the browser data counts them again.
+- The list is in `data/visits.log`. To start again from zero: `: > /var/www/projects/my-hometown-bareilly/data/visits.log`
+- To remove it: delete the `include snippets/bareilly-visits.conf;` line from the Nginx file, reload Nginx, and delete the line in `crontab -e`.
+
 ## 6. Check it
 
 On the VPS, run the script again. Now it must end with `Live: https://bareilly.prahladsingh.in`:
@@ -187,7 +200,7 @@ git push
 
 ## Backups
 
-None needed. The site stores nothing and has no database. Everything is in Git.
+Everything is in Git except the visitor list. To keep that safe, copy `data/visits.log`.
 
 ## Troubleshooting
 
