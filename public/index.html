@@ -74,7 +74,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const $=q=>document.querySelector(q),load=$('#load'),say=(t,w)=>{$('#lt').textContent=t;if(w)load.querySelector('i').style.setProperty('--w',w+'%')};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 async function getCity(){
-  const r=await fetch('city.json');if(!r.ok)throw Error('city data '+r.status);
+  const r=await fetch('city.json',{cache:'no-cache'});if(!r.ok)throw Error('city data '+r.status);
   const rd=r.body.getReader(),parts=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;say('Loading the city, '+(n/1048576).toFixed(1)+' MB',Math.min(88,n/6.6e6*88))}
   return JSON.parse(await new Blob(parts).text())[0];
