@@ -16,7 +16,11 @@ try {
   const msg = await page.evaluate(() => window.__b ? "" : document.querySelector("#lt").textContent);
   if (msg) throw new Error(msg);
   const n = await page.evaluate(() => { const b = __b; for (const id of ['jhumka', 'junction', 'kcmt']) { b.openP(b.P.find(p => p[0] === id)); b.fin(); b.frame(.02); } return b.P.length; });
+  // free roam: walk a few steps, then drive every vehicle a few metres
+  const far = await page.evaluate(async () => { const b = __b; const w = await b.startWalk([1297, 985, 0]); w.setMode(''); w.J.y = -1; for (let i = 0; i < 60; i++) w.tick(1 / 30); w.J.y = 0; const o = [Math.hypot(w.d.x - 1297, w.d.z - 985)]; w.ride('auto'); for (const k of ['auto', 'bike', 'car', 'bus0', 'bus1', 'bus2', 'bus3', 'bus4', 'jcb']) { b.setKind(k); b.inp.add('g'); const x = b.drv.x, z = b.drv.z; for (let i = 0; i < 45; i++) b.drive(1 / 30); b.inp.clear(); o.push(Math.hypot(b.drv.x - x, b.drv.z - z)); } b.frame(.02); b.endDrive(); return o; });
+  if (far[0] < 3 || far.slice(1).filter(m => m > .5).length < 7) throw new Error('free roam does not move: ' + far.map(m => m.toFixed(1)));
   if (errors.length) throw new Error(errors.join('\n'));
+  console.log(`Free roam works: walked ${far[0].toFixed(0)} m, drove ${far.length - 1} vehicles`);
   console.log(`The city opens without errors, ${n} places`);
 } catch (e) {
   console.error('x ' + e.message + (errors.length ? '\n' + errors.join('\n') : ''));

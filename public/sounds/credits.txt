@@ -39,3 +39,9 @@ rain1.mp3: Louisiana Rain 1.wav (https://freesound.org/people/uberhuberman/sound
 rain2.mp3: rain.ogg (https://freesound.org/people/thammo/sounds/54958/) by thammo [CC0]
 thunder1.mp3: thunderstorm.wav (https://freesound.org/people/raoul_slayer/sounds/101296/) by raoul_slayer [CC0]
 thunder2.mp3: thunderstorm.wav (https://freesound.org/people/raoul_slayer/sounds/101296/) by raoul_slayer [CC0]
+
+Walk mode, single steps cut from:
+step_road.mp3: Fotsteg pa asfalt.wav (https://freesound.org/people/Ryding/sounds/94343/) by Ryding [CC0]
+step_soil.mp3: 01-21 Footsteps, sneakers on gravel and leaves.wav (https://freesound.org/people/MentalSanityOff/sounds/218304/) by MentalSanityOff [CC0]
+step_stone.mp3: Footsteps in Factory Hall on Wood and Concrete.wav (https://freesound.org/people/RutgerMuller/sounds/155858/) by RutgerMuller [CC0]
+step_snow.mp3: footsteps wet snow.wav (https://freesound.org/people/lwdickens/sounds/263501/) by lwdickens [CC0]

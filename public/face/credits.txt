@@ -1,0 +1,5 @@
+Walk mode
+Face shape: canonical face model from MediaPipe (Google), Apache License 2.0. https://github.com/google/mediapipe
+Face finder: Human by Vladimir Mandic, MIT License, see human-license.txt. https://github.com/vladmandic/human
+Clothes, hair and movement: made by code for this page.
+The selfie is processed in your browser only. It is not uploaded.
