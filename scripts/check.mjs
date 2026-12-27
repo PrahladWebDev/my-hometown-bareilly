@@ -3,13 +3,13 @@ import { readFileSync, existsSync } from 'node:fs';
 const pub = new URL('../public/', import.meta.url), read = f => readFileSync(new URL(f, pub), 'utf8');
 const bad = [], ok = (t, m) => t || bad.push(m);
 
-for (const f of ['index.html', 'city.json', 'favicon.svg', 'og.jpg', 'fonts/baloo2.css', 'vendor/three/three.module.min.js', 'vendor/three/addons/controls/MapControls.js', 'vendor/three/addons/controls/OrbitControls.js', 'vendor/three/addons/utils/BufferGeometryUtils.js', 'walk.js', 'people.js', 'vendor/human/human.esm.js', 'face/face.json', 'face/blazeface.json', 'face/blazeface.bin', 'face/facemesh.json', 'face/facemesh.bin', 'sounds/step_road.mp3', 'sounds/step_soil.mp3', 'sounds/step_stone.mp3', 'sounds/step_snow.mp3'])
+for (const f of ['index.html', 'city.json', 'favicon.svg', 'og.jpg', 'fonts/baloo2.css', 'vendor/three/three.module.min.js', 'vendor/three/addons/controls/MapControls.js', 'vendor/three/addons/controls/OrbitControls.js', 'vendor/three/addons/utils/BufferGeometryUtils.js', 'walk.js', 'crowd.js', 'talk.js', 'eggs.js', 'animals.js', 'people.js', 'vendor/human/human.esm.js', 'face/face.json', 'face/blazeface.json', 'face/blazeface.bin', 'face/facemesh.json', 'face/facemesh.bin', 'sounds/step_road.mp3', 'sounds/step_soil.mp3', 'sounds/step_stone.mp3', 'sounds/step_snow.mp3'])
   ok(existsSync(new URL(f, pub)), `public/${f} is missing`);
 
 const html = read('index.html');
 ok(html.includes('<title>Bareilly 3D</title>'), 'index.html: the title changed; deploy/update.sh looks for it');
 for (const m of html.matchAll(/(?:src|<link rel="stylesheet" href|"three\/?(?:addons\/)?":)\s*[=:]?\s*"(https?:\/\/[^"]+)"/g)) ok(false, `index.html loads from another site: ${m[1]}`);
-ok(!/cdn\.|jsdelivr|unpkg/.test(html + read('walk.js') + read('people.js')), 'a script loads from another site');
+ok(!/cdn\.|jsdelivr|unpkg/.test(html + read('walk.js') + read('people.js') + read('talk.js') + read('eggs.js')), 'a script loads from another site');
 for (const m of read('fonts/baloo2.css').matchAll(/url\(([^)]+)\)/g)) ok(existsSync(new URL('fonts/' + m[1], pub)), `font ${m[1]} is missing`);
 
 const [city] = JSON.parse(read('city.json'));
