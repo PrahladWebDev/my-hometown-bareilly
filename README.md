@@ -26,6 +26,7 @@ Open http://localhost:5180. No install is needed, only Node.
 
 ## Credits
 
+- House positions and sizes are real. Windows, doors, shops, signboards, tree kinds, poles and hoardings are made by code and are not copies of the real ones
 - Streets and railways: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Houses: [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), CC BY 4.0
 - [Three.js](https://threejs.org), MIT · [Baloo 2](https://github.com/EkType/Baloo2), SIL Open Font License
