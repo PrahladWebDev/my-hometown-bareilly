@@ -55,7 +55,13 @@ sudo systemctl reload nginx
 LINE="* * * * * bash $APP/deploy/count-visits.sh"
 { crontab -l 2>/dev/null | grep -vF "deploy/count-visits.sh" || true; echo "$LINE"; } | crontab -
 
-if curl -fsS --max-time 15 --resolve "$SITE:443:127.0.0.1" "https://$SITE/visits.json"; then
+# Nginx needs a moment to finish the reload, so ask for up to 20 seconds
+OK=no
+for _ in $(seq 20); do
+  if curl -fsS --max-time 15 --resolve "$SITE:443:127.0.0.1" "https://$SITE/visits.json" 2>/dev/null; then OK=yes; break; fi
+  sleep 1
+done
+if [ "$OK" = yes ]; then
   echo
   echo "== The visitor count works. Open https://$SITE and look at the bottom line."
 else
