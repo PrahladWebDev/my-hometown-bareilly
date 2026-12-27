@@ -1626,7 +1626,7 @@ Object.entries(AN).forEach(([k,n])=>{const e=document.createElement('div');e.cla
 for(const [k,n] of Object.entries({h_aman:'Aman Hospital',h_maya:'Maya Hospital',h_gs:'G.S Hospital',h_arya:'Arya Hospital',h_begraj:'Begraj Hospital',h_archana:'Archana Hospital'})){const e=document.createElement('div');e.className='a';e.textContent=n;lab.append(e);LB.push({e,v:new THREE.Vector3(A[k][0],16,A[k][1]),min:60,max:1500,pr:1})}
 LB.forEach(l=>{l.w=l.e.offsetWidth/2+3;l.e.style.display='none'});
 for(const e of['pointerdown','wheel'])R.domElement.addEventListener(e,q=>{if(e=='pointerdown')tDn.add(q.pointerId);tHold();fly=null;nvOff()},{passive:true});
-var phN;let VW,VH,NR=[];function size(){VW=innerWidth;VH=innerHeight;NR=[...document.querySelectorAll(drv?'#dq,#dm,#ds,#drv .v,#drv .seg,#dx,#drv .k':'.np')].map(e=>e.getBoundingClientRect());phN=9;R.setSize(VW,VH,false);cam.aspect=VW/VH;cam.fov=VW<VH?58:46;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+var phN;let VW,VH,NR=[];function size(){VW=innerWidth;VH=innerHeight;NR=[...document.querySelectorAll(drv?'#dq,#dm,#ds,#drv .v,#drv .seg,#dx,#drv .k':'.np')].map(e=>e.getBoundingClientRect());phN=9;{const q=R.getSize(new THREE.Vector2());if(q.x!=VW||q.y!=VH)R.setSize(VW,VH,false)}cam.aspect=VW/VH;cam.fov=VW<VH?58:46;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 goLive();wxGet();mark('all');
 C.target.set(120,0,250);{const d=cam.aspect<.8?3300:3600;cam.position.set(120+Math.sin(.12)*Math.cos(.72)*d,Math.sin(.72)*d,250+Math.cos(.12)*Math.cos(.72)*d)}
 const v3=new THREE.Vector3();
