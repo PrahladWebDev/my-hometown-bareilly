@@ -1,6 +1,6 @@
 # बरेली, Bareilly in 3D
 
-An interactive 3D map of Bareilly: real streets, 280,000 houses at their real positions, 64 places from Bareilly to Baheri and Nawabganj, trains on the real tracks, day, evening and night, live weather, Hindi and sound.
+An interactive 3D map of Bareilly: real streets, 280,000 houses at their real positions, 65 places from Bareilly to Baheri and Nawabganj, trains on the real tracks, day, evening and night, live weather, Hindi and sound.
 
 **Live:** https://bareilly.prahladsingh.in
 
@@ -28,6 +28,7 @@ Open http://localhost:5180. No install is needed, only Node.
 
 - House positions and sizes are real. Windows, doors, shops, signboards, tree kinds, poles and hoardings are made by code and are not copies of the real ones
 - Streets and railways: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Shops, restaurants and hotels: 57 names and positions from OpenStreetMap (December 2026) and 4 from [Wikivoyage](https://en.wikivoyage.org/wiki/Bareilly) (CC BY-SA 4.0). Their buildings are not copies; only Ramada Encore is modelled from a photo
 - Houses: [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), CC BY 4.0
 - [Three.js](https://threejs.org), MIT · [Baloo 2](https://github.com/EkType/Baloo2), SIL Open Font License
 
