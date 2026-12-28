@@ -19,6 +19,10 @@ try {
   // free roam: walk a few steps, then drive every vehicle a few metres
   const far = await page.evaluate(async () => { const b = __b; const w = await b.startWalk([1297, 985, 0]); w.setMode(''); w.J.y = -1; for (let i = 0; i < 60; i++) w.tick(1 / 30); w.J.y = 0; const o = [Math.hypot(w.d.x - 1297, w.d.z - 985)]; w.ride('auto'); for (const k of ['auto', 'bike', 'car', 'bus0', 'bus1', 'bus2', 'bus3', 'bus4', 'jcb']) { b.setKind(k); b.inp.add('g'); const x = b.drv.x, z = b.drv.z; for (let i = 0; i < 45; i++) b.drive(1 / 30); b.inp.clear(); o.push(Math.hypot(b.drv.x - x, b.drv.z - z)); } b.frame(.02); b.endDrive(); return o; });
   if (far[0] < 3 || far.slice(1).filter(m => m > .5).length < 7) throw new Error('free roam does not move: ' + far.map(m => m.toFixed(1)));
+  // the hills load, and a car drives on Mall Road without going under the ground
+  const hill = await page.evaluate(async () => { const b = __b; b.NTL.load(); await b.NTL.p; if (!b.NTL.o) return [0, 0]; const p = b.P.find(p => p[0] === 'nmall'); b.goto(p[3], p[8].y, p[5]); b.fin(); b.frame(.02); const w = await b.startWalk(); w.setMode(''); w.ride('car'); b.setSelf(true); const d = b.drv, x = d.x, z = d.z; let low = 9; for (let i = 0; i < 240; i++) { b.drive(1 / 30); low = Math.min(low, d.y - b.NTL.o.H(d.x, d.z)); } const o = [Math.hypot(d.x - x, d.z - z), low]; b.endDrive(); return o; });
+  if (hill[0] < 5 || hill[1] < -.5) throw new Error('driving in Nainital fails: ' + hill);
+  console.log(`Nainital works: drove ${hill[0].toFixed(0)} m on Mall Road`);
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`Free roam works: walked ${far[0].toFixed(0)} m, drove ${far.length - 1} vehicles`);
   console.log(`The city opens without errors, ${n} places`);

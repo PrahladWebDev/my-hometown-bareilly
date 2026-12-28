@@ -1,0 +1,8 @@
+Nainital, Kathgodam and the line from Baheri: where the data comes from
+
+Heights: Terrain Tiles (Mapzen / AWS Open Data), mostly SRTM courtesy of the U.S. Geological Survey. https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Lake, woods, roads and names: (c) OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright
+Railway, station tracks, platforms and town streets: OpenStreetMap data as drawn by OpenRailwayMap. https://www.openrailwaymap.org
+Houses: Google Open Buildings 2.5D Temporal (2023), CC BY 4.0. https://sites.research.google/gr/open-buildings/temporal/
+Ground colours: Sentinel-2 cloudless 2016, https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017), CC BY 4.0. Haze and clouds were removed and the colours adjusted for this map.
+Landmark models were made by hand after looking at photos and satellite pictures. No photo is used in the map. Dorothy's Seat is shown as it stood before the landslide of August 2024.
