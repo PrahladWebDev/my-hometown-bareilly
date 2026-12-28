@@ -13,7 +13,6 @@ wind1.mp3: winter wind 01a.aiff (https://freesound.org/people/klangfabrik/sounds
 wind2.mp3: winter wind 01a.aiff (https://freesound.org/people/klangfabrik/sounds/117504/) by klangfabrik [CC0]
 crickets.mp3: Soft, Chilled Crickets Field Recording (https://freesound.org/people/rayjensen/sounds/202749/) by rayjensen [CC0]
 traffic.mp3: 0155 Traffic_street.wav (https://freesound.org/people/bmoreno/sounds/155130/) by bmoreno [CC-BY]
-train.mp3: Train passing by in the desert. Close recording. (California, USA) (https://freesound.org/people/felix.blume/sounds/136451/) by felix.blume [CC0]
 plane.mp3: ps_fast_flighby_01.wav (https://freesound.org/people/laribum/sounds/215447/) by laribum [CC0]
 water.mp3: rain_near_smooth.aif (https://freesound.org/people/loopbasedmusic/sounds/157487/) by loopbasedmusic [CC0]
 crow1.mp3: crow.wav (https://freesound.org/people/nigelcoop/sounds/75162/) by nigelcoop [CC0]
@@ -45,3 +44,11 @@ step_road.mp3: Fotsteg pa asfalt.wav (https://freesound.org/people/Ryding/sounds
 step_soil.mp3: 01-21 Footsteps, sneakers on gravel and leaves.wav (https://freesound.org/people/MentalSanityOff/sounds/218304/) by MentalSanityOff [CC0]
 step_stone.mp3: Footsteps in Factory Hall on Wood and Concrete.wav (https://freesound.org/people/RutgerMuller/sounds/155858/) by RutgerMuller [CC0]
 step_snow.mp3: footsteps wet snow.wav (https://freesound.org/people/lwdickens/sounds/263501/) by lwdickens [CC0]
+
+Trains:
+trainhorn.mp3, irtrain1.mp3, irtrain2.mp3: Train Sound Indian Railways (https://soundbible.com/1812-Train-Sound-Indian-Railways.html) by Satish Madiwale [Public Domain]
+cab1.mp3: On a train, through the window, going from Slavutich to Chernobyl (https://freesound.org/people/felix.blume/sounds/188945/) by felix.blume [CC0]
+cab2.mp3: On a train, between the wagon with the door open (Hungary) (https://freesound.org/people/felix.blume/sounds/168446/) by felix.blume [CC0]
+cabslow1.mp3, cabslow2.mp3: Train moving slowly (recorded between two cars) (https://freesound.org/people/avakas/sounds/197121/) by avakas [CC0]
+cabstop.mp3: Train coming to a stop (recorded between two cars) (https://freesound.org/people/avakas/sounds/197118/) by avakas [CC0]
+bridge.mp3: trains_on_bridge.wav (https://freesound.org/people/reinsamba/sounds/54065/) by reinsamba [CC-BY]
