@@ -57,3 +57,4 @@ Flying:
 prop1.mp3: VHCL_S_Airplane_Prop_001.wav (https://freesound.org/people/conleec/sounds/193767/) by conleec [CC0]
 heli1.mp3, heli2.mp3: Helicopter - inside - Takeoff (https://freesound.org/people/senorstudy/sounds/177957/) by senorstudy [CC0]
 jetin1.mp3: ps_flighby_highgain_01.wav (https://freesound.org/people/laribum/sounds/215449/) by laribum [CC0]
+fire1.mp3: Fire_Loop.wav (https://freesound.org/people/ReadeOnly/sounds/186924/) by ReadeOnly [CC0]
