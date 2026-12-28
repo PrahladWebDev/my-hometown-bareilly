@@ -52,3 +52,8 @@ cab2.mp3: On a train, between the wagon with the door open (Hungary) (https://fr
 cabslow1.mp3, cabslow2.mp3: Train moving slowly (recorded between two cars) (https://freesound.org/people/avakas/sounds/197121/) by avakas [CC0]
 cabstop.mp3: Train coming to a stop (recorded between two cars) (https://freesound.org/people/avakas/sounds/197118/) by avakas [CC0]
 bridge.mp3: trains_on_bridge.wav (https://freesound.org/people/reinsamba/sounds/54065/) by reinsamba [CC-BY]
+
+Flying:
+prop1.mp3: VHCL_S_Airplane_Prop_001.wav (https://freesound.org/people/conleec/sounds/193767/) by conleec [CC0]
+heli1.mp3, heli2.mp3: Helicopter - inside - Takeoff (https://freesound.org/people/senorstudy/sounds/177957/) by senorstudy [CC0]
+jetin1.mp3: ps_flighby_highgain_01.wav (https://freesound.org/people/laribum/sounds/215449/) by laribum [CC0]
