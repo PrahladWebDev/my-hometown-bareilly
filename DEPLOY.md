@@ -110,6 +110,7 @@ bash /var/www/projects/my-hometown-bareilly/deploy/setup-visits.sh
 It asks for your sudo password, adds two small addresses to this site's Nginx file, tests Nginx before reloading (and undoes the change if the test fails), and adds one cron line. It also does the live weather step above if that is still missing. No app stays running.
 
 - Each browser is counted once with a random number. No IP address or name is kept.
+- A visit counts as soon as the page opens. `https://bareilly.prahladsingh.in/visits.json` also shows `loaded` (the city started) and `failed` (it could not start on that device). Up to 30 December 2026 only visitors whose city had loaded were counted.
 - The same person on a phone and a laptop counts as 2. Clearing the browser data counts them again.
 - The list is in `data/visits.log`. To start again from zero: `: > /var/www/projects/my-hometown-bareilly/data/visits.log`
 - To remove it: delete the `include snippets/bareilly-visits.conf;` line from the Nginx file, reload Nginx, and delete the line in `crontab -e`.

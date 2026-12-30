@@ -23,6 +23,16 @@ try {
   const hill = await page.evaluate(async () => { const b = __b; b.NTL.load(); await b.NTL.p; if (!b.NTL.o) return [0, 0]; const p = b.P.find(p => p[0] === 'nmall'); b.goto(p[3], p[8].y, p[5]); b.fin(); b.frame(.02); const w = await b.startWalk(); w.setMode(''); w.ride('car'); b.setSelf(true); const d = b.drv, x = d.x, z = d.z; let low = 9; for (let i = 0; i < 240; i++) { b.drive(1 / 30); low = Math.min(low, d.y - b.NTL.o.H(d.x, d.z)); } const o = [Math.hypot(d.x - x, d.z - z), low]; b.endDrive(); return o; });
   if (hill[0] < 5 || hill[1] < -.5) throw new Error('driving in Nainital fails: ' + hill);
   console.log(`Nainital works: drove ${hill[0].toFixed(0)} m on Mall Road`);
+  // no 3D graphics: a helpful screen at once, without downloading the city
+  const old = await browser.newPage({ viewport: { width: 390, height: 700 } });
+  let city = 0;
+  old.on('request', r => { if (r.url().endsWith('/city.json')) city++; });
+  await old.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await old.goto('http://127.0.0.1:5181/');
+  await old.waitForSelector('#sorry video', { timeout: 20000 });
+  if (city) throw new Error('the city was downloaded although it cannot be shown');
+  await old.close();
+  console.log('Without 3D graphics the help screen opens');
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`Free roam works: walked ${far[0].toFixed(0)} m, drove ${far.length - 1} vehicles`);
   console.log(`The city opens without errors, ${n} places`);
