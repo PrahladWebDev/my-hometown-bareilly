@@ -21,6 +21,7 @@ ok(houses > 200000, `city.json has only ${houses} houses`);
   const bin = readFileSync(new URL('city.bin', pub)), head = JSON.parse(bin.subarray(4, 4 + bin.readUInt32LE(0)).toString());
   ok(head.src === createHash('sha256').update(read('city.json')).digest('hex') && gunzipSync(readFileSync(new URL('city.bin.gz', pub))).equals(bin), 'city.bin is older than city.json: run "npm run pack"');
 }
+ok(city.mj && city.mj.at.track, 'city.json: the MJPRU campus is missing');
 ok(city.lm.jhumka && city.trk.A.length > 10, 'city.json: landmarks or railway tracks are missing');
 
 if (bad.length) { console.error(bad.map(b => 'x ' + b).join('\n')); process.exit(1); }

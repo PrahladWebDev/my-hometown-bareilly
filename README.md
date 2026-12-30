@@ -1,6 +1,6 @@
 # बरेली, Bareilly in 3D
 
-An interactive 3D map of Bareilly: real streets, 280,000 houses at their real positions, 84 places from Bareilly to Nawabganj, Kathgodam and Nainital, the Nainital hills at their real heights, trains on the real tracks, day, evening and night, live weather, Hindi and sound.
+An interactive 3D map of Bareilly: real streets, 280,000 houses at their real positions, 87 places from Bareilly to Nawabganj, Kathgodam and Nainital, the Nainital hills at their real heights, trains on the real tracks, day, evening and night, live weather, Hindi and sound.
 
 **Live:** https://bareilly.prahladsingh.in
 
