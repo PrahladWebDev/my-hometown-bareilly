@@ -111,6 +111,7 @@ It asks for your sudo password, adds two small addresses to this site's Nginx fi
 
 - Each browser is counted once with a random number. No IP address or name is kept.
 - A visit counts as soon as the page opens. `https://bareilly.prahladsingh.in/visits.json` also shows `loaded` (the city started) and `failed` (it could not start on that device). Up to 30 December 2026 only visitors whose city had loaded were counted.
+- The site shows the count only from 200 visitors (`n<200` in `public/index.html`). Below that, see `visits.json`.
 - The same person on a phone and a laptop counts as 2. Clearing the browser data counts them again.
 - The list is in `data/visits.log`. To start again from zero: `: > /var/www/projects/my-hometown-bareilly/data/visits.log`
 - To remove it: delete the `include snippets/bareilly-visits.conf;` line from the Nginx file, reload Nginx, and delete the line in `crontab -e`.
