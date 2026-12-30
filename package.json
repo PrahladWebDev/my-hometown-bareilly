@@ -5,6 +5,7 @@
   "description": "Bareilly in 3D, a static site",
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "pack": "node scripts/pack.mjs",
     "test": "node scripts/check.mjs && node scripts/smoke.mjs"
   },
   "devDependencies": {

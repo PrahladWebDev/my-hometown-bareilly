@@ -26,7 +26,7 @@ try {
   // no 3D graphics: a helpful screen at once, without downloading the city
   const old = await browser.newPage({ viewport: { width: 390, height: 700 } });
   let city = 0;
-  old.on('request', r => { if (r.url().endsWith('/city.json')) city++; });
+  old.on('request', r => { if (r.url().includes('/city.')) city++; });
   await old.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
   await old.goto('http://127.0.0.1:5181/');
   await old.waitForSelector('#sorry video', { timeout: 20000 });

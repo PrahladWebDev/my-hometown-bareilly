@@ -164,7 +164,7 @@ git push
 
 ## Updating the 3D city later
 
-A new version of the city changes only two files: `public/index.html` and `public/city.json`. Replace them in your folder, then push as above.
+A new version of the city changes `public/index.html` and `public/city.json`. Replace them in your folder, run `npm run pack` (it makes the small `city.bin` and `city.bin.gz` that visitors download), then push as above.
 
 To see it on the laptop first (needs Node):
 
@@ -212,7 +212,7 @@ Everything is in Git except the visitor list. To keep that safe, copy `data/visi
 | Another of your sites opens | The link in step 4 is missing, or Nginx was not reloaded |
 | `nginx -t` says `unknown directive "gzip_static"` | Your Nginx was built without that module. Delete the `gzip_static on;` line in the copied file and add `gzip on; gzip_types application/json text/css application/javascript;` |
 | `certbot` DNS / NXDOMAIN error | Check `nslookup bareilly.prahladsingh.in`, wait a few minutes and try again |
-| Page stays on "Loading the city" | Open `https://bareilly.prahladsingh.in/city.json`. If it gives 404, run `bash deploy/update.sh` |
+| Page stays on "Loading the city" | Open `https://bareilly.prahladsingh.in/city.bin`. If it gives 404, run `bash deploy/update.sh` |
 | `git pull` says "Not possible to fast-forward" or "local changes" | Files were edited on the VPS. Run `git status` there. If you don't need those edits: `git checkout .` |
 | Action: `Permission denied (publickey)` | `VPS_SSH_KEY` is wrong or incomplete, or its public key is not in `~/.ssh/authorized_keys` of `prahlad` |
 | Action: "First-time setup is not done" | Do step 3 once on the VPS |

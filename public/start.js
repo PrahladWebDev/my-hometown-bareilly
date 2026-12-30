@@ -57,7 +57,7 @@
 
     if (why === 'net') {
       title = 'The download stopped'; hindi = 'इंटरनेट रुक गया, दोबारा कोशिश करें';
-      text = 'The city is about 4 MB. Check your internet and try again.';
+      text = 'The city is about 2 MB. Check your internet and try again.';
       acts.appendChild(again);
     } else if (IN_APP) {
       title = 'Open it in ' + (IOS ? 'Safari' : 'Chrome'); hindi = 'इस ऐप के अंदर 3D शहर नहीं चल पाया';
@@ -101,6 +101,9 @@
       } catch (e) { return false; }
     }
   };
+
+  // The city's data starts downloading right away, next to the page's scripts
+  if (window.fetch && window.bly.can3d()) { window.bly.city = fetch('/city.bin', { cache: 'no-cache' }); window.bly.city.catch(function () {}); }
 
   // A script that did not download leaves the page on "Loading" too
   window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') fail('net'); }, true);

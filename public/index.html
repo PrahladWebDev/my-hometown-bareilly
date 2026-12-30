@@ -5,6 +5,11 @@
 <link rel="canonical" href="https://bareilly.prahladsingh.in/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#3a1320">
 <meta property="og:type" content="website"><meta property="og:title" content="बरेली, Bareilly in 3D"><meta property="og:description" content="Bareilly ka 3D map: Jhumka Tiraha, Kutubkhana, Bareilly Junction, KCMT, MJPRU and Nawabganj, with real streets, real house positions, moving trains and sound."><meta property="og:url" content="https://bareilly.prahladsingh.in/"><meta property="og:image" content="https://bareilly.prahladsingh.in/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script src="/start.js"></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
+<link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="/vendor/three/addons/controls/MapControls.js">
+<link rel="modulepreload" href="/vendor/three/addons/controls/OrbitControls.js">
+<link rel="modulepreload" href="/vendor/three/addons/utils/BufferGeometryUtils.js">
 <link rel="stylesheet" href="/fonts/baloo2.css">
 <style>
 :root{color-scheme:dark;--ink:#fff6e3;--panel:#3a1320;--brass:#f0b23c;--soft:#e8cfc0}
@@ -72,7 +77,6 @@ h1 small{display:block;font-size:14px;font-weight:500;margin-top:4px}
 <div class="rw"><button class="ar" id="arl" aria-label="Earlier places">‹</button><div class="row" id="row"></div><button class="ar" id="arr" aria-label="More places">›</button></div>
 <div class="foot"><b id="vc" hidden></b><span>Drag to move, pinch to zoom, slider to tilt. Houses from 2023 satellite data. </span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> <a href="https://sites.research.google/gr/open-buildings/temporal/">Google Open Buildings, CC BY 4.0</a> <a href="face/credits.txt" target="_blank" rel="noopener">Face tools</a> <a href="sounds/credits.txt" target="_blank" rel="noopener">Sound credits</a> <a href="nt/credits.txt" target="_blank" rel="noopener">Nainital data</a> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather: Open-Meteo</a></div></div>
 <div id="load"><div><b>बरेली</b><i></i><span id="lt">Loading the city</span></div></div>
-<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
@@ -81,17 +85,25 @@ const $=q=>document.querySelector(q),load=$('#load'),say=(t,w)=>{$('#lt').textCo
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 async function getCity(){try{return await getCity_()}catch(e){e.why='net';throw e}}
 async function getCity_(){
-  const r=await fetch('city.json',{cache:'no-cache'});if(!r.ok)throw Error('city data '+r.status);
+  const r=await(bly.city||fetch('city.bin',{cache:'no-cache'}));if(!r.ok)throw Error('city data '+r.status);
   const rd=r.body.getReader(),parts=[];let n=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;say('Loading the city, '+(n/1048576).toFixed(1)+' MB',Math.min(88,n/7e6*88))}
-  return JSON.parse(await new Blob(parts).text())[0];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;say('Loading the city, '+(n/1048576).toFixed(1)+' MB',Math.min(88,n/3.85e6*88))}
+  const f=new Uint8Array(n);n=0;for(const p of parts){f.set(p,n);n+=p.length}return readCity(f);
+}
+// city.bin is made by scripts/pack.mjs, which explains the format
+function readCity(f){
+  const hl=new DataView(f.buffer).getUint32(0,true),B=4+hl,D=JSON.parse(new TextDecoder().decode(f.subarray(4,B)));
+  const table=t=>{const C=t.c.length,a=new Uint16Array(t.n*C);t.c.forEach(([o,dif],j)=>{const l=B+o,h=l+t.n;let p=0;for(let i=0,k=j;i<t.n;i++,k+=C){const v=f[l+i]|f[h+i]<<8;a[k]=p=dif?(p+((v>>>1)^-(v&1)))&65535:v}});return a};
+  const list=l=>{const a=new Array(l.$),s=l.s||1,q=[0,0];let o=B+l.o;for(let i=0;i<l.$;i++){let z=0,m=1,c;do{c=f[o++];z+=(c&127)*m;m*=128}while(c>127);q[i&1]+=z%2?-(z+1)/2:z/2;a[i]=q[i&1]/s}return a};
+  const walk=v=>{if(v&&typeof v=='object'){if(v.$)return list(v);for(const k in v)v[k]=walk(v[k])}return v},regions=D.regions;delete D.regions;walk(D);
+  for(const g of regions){for(const k of['b','t','rl','rp'])g[k]=table(g[k]);if(g.gs)g.gs=URL.createObjectURL(new Blob([f.subarray(B+g.gs[0],B+g.gs[0]+g.gs[1])],{type:'image/webp'}))}
+  D.regions=regions;return D;
 }
 const tC_={r:0,g:0,b:0};
-const u16=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Uint16Array(a.buffer)};
 const uNight={value:0},uT={value:0},FLG=[],COAST={};
 main().catch(e=>{console.error(e);say('The 3D city could not start on this device: '+e.message);bly.fail(e.why||(/webgl/i.test(e.message)?'gl':''))});
 async function main(){
-if(!bly.can3d())throw Error('No WebGL 2'); // checked first, so nobody downloads 4 MB for nothing
+if(!bly.can3d())throw Error('No WebGL 2'); // checked first, so nobody downloads the city for nothing
 const [D]=await Promise.all([getCity(),Promise.race([Promise.all([document.fonts.load('800 60px "Baloo 2"','बरेली'),document.fonts.load('700 60px "Baloo 2"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})]);
 say('Building the city',92);await new Promise(r=>setTimeout(r,30));
 const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
@@ -138,7 +150,9 @@ sky.renderOrder=-9;sky.frustumCulled=false;S.add(sky);
 const flat=(o,r)=>{o.depthWrite=false;o.depthTest=false;return o};
 const ft=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),P=['#6b8a52','#5f7d48','#75935a','#8a8c66','#9a9a50','#5d7549','#6f8655','#657c50','#7f8c60'];for(let y=0;y<16;y++)for(let x=0;x<10;x++){g.fillStyle=P[(x*5+y*7+(x*y)%4)%9];g.fillRect(x*51.2,y*32,51.2,32);g.fillStyle='#6d7654';g.fillRect(x*51.2,y*32,51.2,1.5);g.fillRect(x*51.2,y*32,1.5,32)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(170,170);t.rotation=.45;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
 const outer=new THREE.Mesh(new THREE.PlaneGeometry(170000,170000).rotateX(-Math.PI/2),flat(new THREE.MeshLambertMaterial({map:ft})));outer.position.set(6000,0,-24000);outer.renderOrder=-8;outer.frustumCulled=false;S.add(outer);
-for(const g of RG){if(!g.g)continue;const t=await new THREE.TextureLoader().loadAsync(g.g);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const w=g.W*m,h=g.H*m,q=new THREE.Mesh(new THREE.PlaneGeometry(w,h).rotateX(-Math.PI/2),flat(new THREE.MeshLambertMaterial({map:t,alphaTest:g.al?.45:0})));q.position.set(g.ox*m+w/2,0,g.oy*m+h/2);q.renderOrder=g.ro?-7.5:g.al?-6.9:-7;q.receiveShadow=true;S.add(q)}
+const gTex=async u=>{const t=await new THREE.TextureLoader().loadAsync(u);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t},GRD=[]; // a small ground picture comes with the city, the sharp one after it is on screen
+for(const g of RG){if(!g.gs)continue;const t=await gTex(g.gs);URL.revokeObjectURL(g.gs);const w=g.W*m,h=g.H*m,q=new THREE.Mesh(new THREE.PlaneGeometry(w,h).rotateX(-Math.PI/2),flat(new THREE.MeshLambertMaterial({map:t,alphaTest:g.al?.45:0})));q.position.set(g.ox*m+w/2,0,g.oy*m+h/2);q.renderOrder=g.ro?-7.5:g.al?-6.9:-7;q.receiveShadow=true;S.add(q);GRD.push([q.material,g.g])}
+const sharp=async()=>{for(const[m,n]of GRD)try{const t=await gTex('ground/'+n+'.webp'),o=m.map;m.map=t;o.dispose()}catch(e){}};
 // Ramganga river, traced from satellite views
 // ground cover by the river (sand, water plants, long riverbed plots, fallow) and the water: from satellite views and visitor photos
 const NZR='float h1(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.5);}float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}vec3 sr(float r,float g,float b){return pow(vec3(r,g,b),vec3(2.2));}\n';
@@ -199,7 +213,7 @@ function ribbon(list){
   g.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((_,i)=>i%3==1?1:0),3));g.setIndex(I);return g}
 function rMat(c,code){const t=flat(new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}));t.defines={USE_UV:''};
   t.onBeforeCompile=s=>{s.uniforms.uN=uNight;s.fragmentShader='uniform float uN;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat fw=max(fwidth(vUv.y),.01),vis=clamp(1.6-fw*.8,0.,1.);'+code)};t.customProgramCacheKey=()=>code;return t}
-const cls=[[],[],[]];for(const g of RG){const rl=u16(g.rl),rp=u16(g.rp);let o=0;for(let i=0;i<rl.length;i+=3){const p=[];for(let k=0;k<rl[i];k++,o+=2)p.push([Xr(g,rp[o]),Zr(g,rp[o+1])]);cls[rl[i+2]].push({p,w:rl[i+1]/10,far:g.u<8})}}
+const cls=[[],[],[]];for(const g of RG){const rl=g.rl,rp=g.rp;let o=0;for(let i=0;i<rl.length;i+=3){const p=[];for(let k=0;k<rl[i];k++,o+=2)p.push([Xr(g,rp[o]),Zr(g,rp[o+1])]);cls[rl[i+2]].push({p,w:rl[i+1]/10,far:g.u<8})}}
 const JV=[];
 // Jhumka Tiraha: true road lines from satellite view
 const JC=[D.lm.jhumka[0]-2,D.lm.jhumka[1]-7.5],JQ=(x,z)=>[JC[0]+x,JC[1]+z];
@@ -229,7 +243,7 @@ const LP=[[913.7, 5021.1], [183.4, 5643.2]];cls[2].push({p:[[1058, 4719], [1013.
   const d=[r.p[0]];for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7));for(let j=1;j<=n;j++)d.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}
   const bad=q=>{const a=nearF(FQ,q[0],q[1],8);if(a[1]>=0&&Math.hypot(q[0]+1452,q[1]+530)<34)return true;const b=nearF(CM,q[0],q[1],7);return b[1]>=0&&CM.y[b[1]]>3.6&&CM.c[b[1]]<CM.L-75};
   let run=[];const fin=()=>{if(run.length>2)out.push({...r,p:run});run=[]};for(const q of d)bad(q)?fin():run.push(q);fin()}cls[2]=out}
-const wide=(f,w,a,b,p=f.p)=>{const o=[];let run=[];const fin=()=>{if(run.length>3)o.push({p:run,w});run=[]};p.forEach((q,i)=>{if(i<a*p.length||i>b*p.length)return fin();let rr=false;for(let k=-1;k<2;k++)if(NRL(q[0],q[1]))rr=true;rr?fin():run.push(q)});fin();return o},NRL=(x,z)=>[['A',9],['B',7]].some(([k,m])=>{const a=D.trk[k];for(let i=2;i<a.length;i+=2){const x0=a[i-2]/100,z0=a[i-1]/100,dx=a[i]/100-x0,dz=a[i+1]/100-z0,t=Math.max(0,Math.min(1,((x-x0)*dx+(z-z0)*dz)/(dx*dx+dz*dz||1)));if(Math.hypot(x-x0-dx*t,z-z0-dz*t)<m)return true}return false});
+const wide=(f,w,a,b,p=f.p)=>{const o=[];let run=[];const fin=()=>{if(run.length>3)o.push({p:run,w});run=[]};p.forEach((q,i)=>{if(i<a*p.length||i>b*p.length)return fin();let rr=false;for(let k=-1;k<2;k++)if(NRL(q[0],q[1]))rr=true;rr?fin():run.push(q)});fin();return o},NRL=(x,z)=>NRB.some(([a,B,m])=>{for(let c=0;c<B.length;c+=4){if(x<B[c]||x>B[c+1]||z<B[c+2]||z>B[c+3])continue;for(let i=2+c*8,e=Math.min(a.length,i+32);i<e;i+=2){const x0=a[i-2]/100,z0=a[i-1]/100,dx=a[i]/100-x0,dz=a[i+1]/100-z0,t=Math.max(0,Math.min(1,((x-x0)*dx+(z-z0)*dz)/(dx*dx+dz*dz||1)));if(Math.hypot(x-x0-dx*t,z-z0-dz*t)<m)return true}}return false}),NRB=[['A',9],['B',7]].map(([k,m])=>{const a=D.trk[k],B=[];for(let i=0;i<a.length-2;i+=32){let q=[1e9,-1e9,1e9,-1e9];for(let j=i;j<=Math.min(i+32,a.length-2);j+=2)q=[Math.min(q[0],a[j]/100-m),Math.max(q[1],a[j]/100+m),Math.min(q[2],a[j+1]/100-m),Math.max(q[3],a[j+1]/100+m)];B.push(...q)}return[a,B,m]});
 const LC=LA.p.map((q,i)=>{const o=LB_.p[Math.min(LB_.p.length-1,Math.round(i*(LB_.p.length-1)/(LA.p.length-1)))];return[(q[0]+o[0])/2,(q[1]+o[1])/2]});
 const UND=[...wide(FQ,20,0,1),...wide(CT,25,0,1),...wide(CE,24,0,.62),...wide(CM,20,0,.24),...wide(LA,34,0,1,LC)];
 const NEWR=[[[1058, 4719], [1013.5, 4816.2], [978.9, 4905.6], [955.7, 4952.8], [926.3, 5005.4], [903.2, 5029.5]], [[191.5, 5635.6], [169.4, 5651.3], [111.6, 5702.8], [-46.0, 5837.3], [-172.1, 5947.7], [-329.7, 6084.3]]],onNew=(x,z)=>z>4600&&NEWR.some(p=>p.some((q,i)=>{if(!i)return false;const a=p[i-1],dx=q[0]-a[0],dz=q[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<11}));
@@ -308,7 +322,7 @@ bm.onBeforeCompile=s=>{s.uniforms.uN=uNight;s.uniforms.uF=uF;s.uniforms.uL=uLate
    glow=mix(glow,cA*2.6,a);lit=max(lit,a);}
  }else{vec2 e=vS.xz*.5-abs(vP.xz);float ed=step(min(e.x,e.y),.3);vec3 rf=mix(vec3(.55,.53,.5),diffuseColor.rgb,.28)*(.82+.22*h2(floor(vP.xz*.33)+vR));diffuseColor.rgb=mix(rf,diffuseColor.rgb*1.05,ed);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.96,1.)*(.92+.1*h2(floor(vP.xz*.8))),uSn*.93);float fp=clamp(fwidth(vP.x)+fwidth(vP.z)-1.6,0.,1.);if(fp>0.){float q=fract(vR*11.);lit=fp*step(.42+.4*uL,vR)*(1.-smoothstep(1.5,4.5,length(vP.xz-vS.xz*.3)))*1.1;glow=q<.55?vec3(1.,.6,.22):q<.88?vec3(.85,.9,1.):.5+.5*cos(q*40.+vec3(0.,2.1,4.2));}}`)
  .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=glow*lit*uN*1.25;')};
-const CELL=850,cells=new Map(),NB=RG.reduce((s,g)=>s+g.nb,0),b=new Uint16Array(NB*5),wx=new Float32Array(NB),wz=new Float32Array(NB);{let o=0;for(const g of RG){const q=u16(g.b);b.set(q,o*5);for(let i=0;i<g.nb;i++){wx[o+i]=Xr(g,q[i*5]);wz[o+i]=Zr(g,q[i*5+1])}o+=g.nb}}
+const CELL=850,cells=new Map(),NB=RG.reduce((s,g)=>s+g.nb,0),b=new Uint16Array(NB*5),wx=new Float32Array(NB),wz=new Float32Array(NB);{let o=0;for(const g of RG){const q=g.b;b.set(q,o*5);for(let i=0;i<g.nb;i++){wx[o+i]=Xr(g,q[i*5]);wz[o+i]=Zr(g,q[i*5+1])}o+=g.nb}}
 for(let i=0;i<NB;i++){if(RH_.hit(wx[i],wz[i],(b[i*5+3]>>8)/3,(b[i*5+3]&255)/3,(b[i*5+2]>>8)/255*Math.PI)){RH_.out=(RH_.out||[]);RH_.out.push([wx[i],wz[i]]);continue}if(onP(wx[i],wz[i],Math.min(b[i*5+3]>>8,b[i*5+3]&255)/6))continue;if(wx[i]>-1800&&wx[i]<2900&&wz[i]>-3700&&wz[i]<2200&&clr(wx[i],wz[i],Math.min(b[i*5+3]>>8,b[i*5+3]&255)/6)){continue}const k=Math.floor(wx[i]/CELL)+','+Math.floor(wz[i]/CELL);let a=cells.get(k);if(!a)cells.set(k,a=[]);a.push(i)}
 const tankG=(()=>{const g=new THREE.CylinderGeometry(.62,.66,1.25,8).translate(0,.95,0),q=new THREE.CylinderGeometry(.25,.6,.22,8).translate(0,1.68,0),s=new THREE.BoxGeometry(1.2,.35,1.2).translate(0,.17,0);return mergeGeometries([g,q,s])})();
 const tankM=new THREE.MeshLambertMaterial({color:0x33363c}),mumM=new THREE.MeshLambertMaterial(),bmesh=[],detail=[],M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SC=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0),col=new THREE.Color();
@@ -325,7 +339,7 @@ for(const a of cells.values()){
 say('Placing landmarks',97);await new Promise(r=>setTimeout(r,20));
 // trees
 const trees=[],TREE={};let treeM;
-{const t=[];for(const g of RG){const q=u16(g.t);for(let i=0;i<q.length;i+=3)t.push(Xr(g,q[i]),Zr(g,q[i+1]),q[i+2])}
+{const t=[];for(const g of RG){const q=g.t;for(let i=0;i<q.length;i+=3)t.push(Xr(g,q[i]),Zr(g,q[i+1]),q[i+2])}
  const g=new THREE.IcosahedronGeometry(3.1,0);{const p=g.attributes.position;for(let i=0;i<p.count;i++){const k=.82+.3*Math.abs(Math.sin(p.getX(i)*3.1+p.getY(i)*2.3+p.getZ(i)*4.7));p.setXYZ(i,p.getX(i)*k,p.getY(i)*k*1.1+5.4,p.getZ(i)*k)}g.computeVertexNormals()}
  const paint=(g,c)=>{g=g.index?g.toNonIndexed():g;g.deleteAttribute('uv');const a=new Float32Array(g.attributes.position.count*3);c=new THREE.Color(c);for(let i=0;i<a.length;i+=3)c.toArray(a,i);g.setAttribute('color',new THREE.BufferAttribute(a,3));return g};
  const tg=mergeGeometries([paint(g,'#ffffff'),paint(new THREE.CylinderGeometry(.28,.4,4,3,1,true).translate(0,2,0),'#7a5b40')]),n=t.length/3,tc=new Map();
@@ -2960,7 +2974,7 @@ window.__b={NTL,T_K,T_K2,TRK,flBoom,flStart,flEnd,flTick,flView,flAuto,flPw,flRo
 {let h=0;try{h=localStorage.getItem('bly-hi')=='1'}catch(e){}if(h)setHi(true)}
 // ===== unique visitors: start.js counts them when the page opens, this only shows the number =====
 (async()=>{if(location.hostname!='bareilly.prahladsingh.in'&&!window.__vc)return;try{const r=await fetch('/visits.json',{cache:'no-store'});if(!r.ok)return;const n=+(await r.json()).unique||0;if(n<200)return;const f=n.toLocaleString('en-IN'),t=n==1?'1 visitor':f+' visitors';HX[t]=f+' लोग आ चुके हैं';const e=$('#vc');e.textContent=HI?HX[t]:t;if(HI)ORG.set(e.firstChild,t);e.hidden=false}catch(e){}})();
-roadGrid();realShops();{const q=new URLSearchParams(location.search).get('sim');if(q&&SIMD.some(o=>o.k==q))setTimeout(()=>sim(q),900)}let last=performance.now();frame(.016);say('Ready',100);bly.loaded();load.style.opacity=0;setTimeout(()=>load.remove(),650);
+roadGrid();realShops();{const q=new URLSearchParams(location.search).get('sim');if(q&&SIMD.some(o=>o.k==q))setTimeout(()=>sim(q),900)}let last=performance.now();frame(.016);say('Ready',100);bly.loaded();setTimeout(sharp,1200);load.style.opacity=0;setTimeout(()=>load.remove(),650);
 Object.assign(HX,{'Next station':'अगला स्टेशन','Go to landing':'सीधे लैंडिंग पर','Bareilly to Kathgodam train':'बरेली से काठगोदाम ट्रेन','Bareilly to Kathgodam':'बरेली से काठगोदाम','Pantnagar Airport':'पंतनगर एयरपोर्ट','Kumaon':'कुमाऊं','Lucknow Kathgodam Express from Bareilly Junction. It stops at Bareilly City, Izzatnagar, Bhojipura, Baheri, Kichha, Pantnagar, Lalkuan and Haldwani. Kathgodam is the last stop, 105 km away. Tap Next station to jump ahead.':'बरेली जंक्शन से लखनऊ काठगोदाम एक्सप्रेस। बरेली सिटी, इज्जतनगर, भोजीपुरा, बहेड़ी, किच्छा, पंतनगर, लालकुआं और हल्द्वानी में रुकती है। काठगोदाम आख़िरी स्टेशन है, 105 किमी दूर। आगे जाने के लिए "अगला स्टेशन" दबाएं।','The nearest airport to Nainital. One runway, 10/28, 1,372 m long. In Fly, planes land here after the Nainital tour.':'नैनीताल का सबसे पास का एयरपोर्ट। एक रनवे, 10/28, 1,372 मीटर लंबा। नैनीताल की उड़ान के बाद जहाज़ यहीं उतरते हैं।','Graphics: Auto':'ग्राफ़िक्स: ऑटो','Graphics: Ultra':'ग्राफ़िक्स: अल्ट्रा','Graphics: High':'ग्राफ़िक्स: हाई','Graphics: Medium':'ग्राफ़िक्स: मीडियम','Graphics: Low':'ग्राफ़िक्स: लो','Graphics: Potato':'ग्राफ़िक्स: पोटैटो',Auto:'ऑटो',Ultra:'अल्ट्रा',High:'हाई',Medium:'मीडियम',Low:'लो',Potato:'पोटैटो','Strong devices':'तेज़ फ़ोन या PC','Best look':'सबसे सुंदर',Balanced:'संतुलित','Older devices':'पुराने फ़ोन',Fastest:'सबसे तेज़','Now: Ultra':'अभी: अल्ट्रा','Now: High':'अभी: हाई','Now: Medium':'अभी: मीडियम','Now: Low':'अभी: लो','Now: Potato':'अभी: पोटैटो'});gqB=row.querySelector('[data-i=gq]');{let k='auto';try{k=localStorage.getItem('bly-gq')||'auto'}catch(e){}if(/^[0-4]$/.test(k)&&!window.__stop){AQ.auto=false;AQ.set(+k)}else AQ.set(AQ.guess())}
 // ---------- very large single meshes are cut into map squares, so squares out of view are skipped. The points themselves are untouched ----------
 const CHK=(()=>{let n=0;for(const q of[...S.children]){if(!q.isMesh||q.isInstancedMesh||q.isSkinnedMesh||q==sky||q==outer||!q.geometry.attributes.position||Array.isArray(q.material)||q.material.isShaderMaterial||RIVM.includes(q)||q==SWM)continue;const g=q.geometry,P=g.attributes.position,I=g.index,tc=(I?I.count:P.count)/3;if(tc<14000||g.drawRange.count!==Infinity)continue;g.computeBoundingSphere();if(g.boundingSphere.radius<1200||q.material.map&&q.material.depthTest===false)continue;if(q.renderOrder>=-6&&q.renderOrder<0&&!g.attributes.aB)continue;

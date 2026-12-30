@@ -20,6 +20,8 @@ Open http://localhost:5180. No install is needed, only Node.
 |---|---|
 | `public/index.html` | The whole app: scene, landmarks, trains, animals, sound |
 | `public/city.json` | Streets, houses, railway tracks and place positions |
+| `public/city.bin` | The same data made small for the browser. After a change to `city.json`, run `npm run pack` |
+| `public/ground/` | Ground pictures, small ones for the start and sharp ones that load after it |
 | `public/vendor`, `public/fonts` | Three.js and Baloo 2, served from this site |
 | `scripts` | Local server and tests (`npm ci`, `npx playwright install chromium`, `npm test`) |
 | `deploy`, `DEPLOY.md` | Nginx config, update script and the VPS guide |

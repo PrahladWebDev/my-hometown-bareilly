@@ -11,7 +11,7 @@ answers() {
   local page
   page=$(curl -fsS --max-time 15 --resolve "$SITE:443:127.0.0.1" "https://$SITE/" 2>/dev/null) || return 1
   [[ "$page" == *"<title>Bareilly 3D</title>"* ]] || return 1
-  curl -fsS --max-time 20 -o /dev/null --resolve "$SITE:443:127.0.0.1" "https://$SITE/city.json" 2>/dev/null
+  curl -fsS --max-time 20 -o /dev/null --resolve "$SITE:443:127.0.0.1" "https://$SITE/city.bin" 2>/dev/null
 }
 
 main() {
@@ -23,7 +23,7 @@ main() {
   echo "== Preparing"
   rm -rf site-next
   cp -r public site-next
-  [ -s site-next/index.html ] && [ -s site-next/city.json ] || { echo "Files are missing. The live site was not touched."; exit 1; }
+  [ -s site-next/index.html ] && [ -s site-next/city.bin ] || { echo "Files are missing. The live site was not touched."; exit 1; }
   find site-next -type f \( -name '*.html' -o -name '*.js' -o -name '*.json' -o -name '*.css' -o -name '*.svg' \) -exec gzip -9 -k {} +
   chmod -R a+rX site-next
 

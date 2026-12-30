@@ -1,9 +1,11 @@
 // Fast checks with no browser: files exist, data is complete, nothing loads from another site.
 import { readFileSync, existsSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 const pub = new URL('../public/', import.meta.url), read = f => readFileSync(new URL(f, pub), 'utf8');
 const bad = [], ok = (t, m) => t || bad.push(m);
 
-for (const f of ['index.html', 'city.json', 'favicon.svg', 'og.jpg', 'start.js', 'tour.mp4', 'tour.webp', 'fonts/baloo2.css', 'vendor/three/three.module.min.js', 'vendor/three/addons/controls/MapControls.js', 'vendor/three/addons/controls/OrbitControls.js', 'vendor/three/addons/utils/BufferGeometryUtils.js', 'walk.js', 'crowd.js', 'talk.js', 'eggs.js', 'animals.js', 'people.js', 'nainital.js', 'nainital2.js', 'nt/nainital.json', 'nt/credits.txt', ...['basin', 'hills', 'plain', 'snow', 't_kichha', 't_pantnagar', 't_lalkuan', 't_haldwani'].map(n => `nt/${n}.jpg`), 'vendor/human/human.esm.js', 'face/face.json', 'face/blazeface.json', 'face/blazeface.bin', 'face/facemesh.json', 'face/facemesh.bin', 'sounds/step_road.mp3', 'sounds/step_soil.mp3', 'sounds/step_stone.mp3', 'sounds/step_snow.mp3'])
+for (const f of ['index.html', 'city.json', 'city.bin', 'city.bin.gz', 'favicon.svg', 'og.jpg', ...[0, 1, 2, 3, 4, 6, 8].map(n => `ground/${n}.webp`), 'start.js', 'tour.mp4', 'tour.webp', 'fonts/baloo2.css', 'vendor/three/three.module.min.js', 'vendor/three/addons/controls/MapControls.js', 'vendor/three/addons/controls/OrbitControls.js', 'vendor/three/addons/utils/BufferGeometryUtils.js', 'walk.js', 'crowd.js', 'talk.js', 'eggs.js', 'animals.js', 'people.js', 'nainital.js', 'nainital2.js', 'nt/nainital.json', 'nt/credits.txt', ...['basin', 'hills', 'plain', 'snow', 't_kichha', 't_pantnagar', 't_lalkuan', 't_haldwani'].map(n => `nt/${n}.jpg`), 'vendor/human/human.esm.js', 'face/face.json', 'face/blazeface.json', 'face/blazeface.bin', 'face/facemesh.json', 'face/facemesh.bin', 'sounds/step_road.mp3', 'sounds/step_soil.mp3', 'sounds/step_stone.mp3', 'sounds/step_snow.mp3'])
   ok(existsSync(new URL(f, pub)), `public/${f} is missing`);
 
 const html = read('index.html');
@@ -15,6 +17,10 @@ for (const m of read('fonts/baloo2.css').matchAll(/url\(([^)]+)\)/g)) ok(existsS
 const [city] = JSON.parse(read('city.json'));
 const houses = city.regions.reduce((n, r) => n + r.nb, 0);
 ok(houses > 200000, `city.json has only ${houses} houses`);
+{ // city.bin is what visitors get: it must be made from this city.json, and the .gz must hold the same bytes
+  const bin = readFileSync(new URL('city.bin', pub)), head = JSON.parse(bin.subarray(4, 4 + bin.readUInt32LE(0)).toString());
+  ok(head.src === createHash('sha256').update(read('city.json')).digest('hex') && gunzipSync(readFileSync(new URL('city.bin.gz', pub))).equals(bin), 'city.bin is older than city.json: run "npm run pack"');
+}
 ok(city.lm.jhumka && city.trk.A.length > 10, 'city.json: landmarks or railway tracks are missing');
 
 if (bad.length) { console.error(bad.map(b => 'x ' + b).join('\n')); process.exit(1); }
