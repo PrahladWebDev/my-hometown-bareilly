@@ -33,3 +33,7 @@ if (bad.length) { console.error(bad.map(b => 'x ' + b).join('\n')); process.exit
   for (const n of names) if (st(new URL(`../public/sounds/${n}.mp3`, import.meta.url)).size < 3000) throw Error('empty sound ' + n);
 }
 console.log(`Files are fine: ${houses} houses, ${Object.keys(city.lm).length} landmarks`);
+
+// the crowd is a lighter copy of the characters in people.js: it must be made again when their shapes change
+{const {createHash}=await import('node:crypto'),{readFileSync:rd}=await import('node:fs'),u=f=>new URL('../public/'+f,import.meta.url),s=rd(u('people.js'),'utf8'),h=createHash('sha1').update(s.split('// ---- face picture')[0]+s.split('export const PV=')[1].split('export const PCOL')[0]).digest('hex').slice(0,12);
+ if(!rd(u('crowd.js'),'utf8').includes('made for people.js '+h)){console.error('crowd.js does not match people.js: make crowd.js again');process.exit(1)}}
