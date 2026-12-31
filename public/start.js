@@ -102,6 +102,12 @@
     }
   };
 
+  // A picture of the city, in the light of this hour, stands behind the loading bar until the real one is drawn.
+  // Hours as in peek() in index.html
+  var hour = (Date.now() / 36e5 + 5.5) % 24;
+  document.documentElement.style.setProperty('--city', 'url(/loading/' + (innerWidth < innerHeight * 0.78 ? 'p' : 'l') + '-' +
+    (hour < 5.6 || hour > 18.6 ? 'night' : hour > 17.3 || hour < 6.4 ? 'eve' : 'day') + '.webp)');
+
   // The city's data starts downloading right away, next to the page's scripts
   if (window.fetch && window.bly.can3d()) { window.bly.city = fetch('/city.bin', { cache: 'no-cache' }); window.bly.city.catch(function () {}); }
 
