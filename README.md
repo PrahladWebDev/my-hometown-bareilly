@@ -32,6 +32,7 @@ Open http://localhost:5180. No install is needed, only Node.
 - Streets and railways: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Shops, restaurants and hotels: 57 names and positions from OpenStreetMap (December 2026) and 4 from [Wikivoyage](https://en.wikivoyage.org/wiki/Bareilly) (CC BY-SA 4.0). Their buildings are not copies; only Ramada Encore is modelled from a photo
 - Houses: [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), CC BY 4.0
+- [Web3D.World SDK](https://github.com/Zaniyar/web3d-world-sdk) in `public/web3d/`, Apache 2.0, © 2026 Zaniyar Jahany. An unchanged copy, used only when the city is shown inside web3d.world
 - [Three.js](https://threejs.org), MIT · [Baloo 2](https://github.com/EkType/Baloo2), SIL Open Font License
 
 ## Sounds

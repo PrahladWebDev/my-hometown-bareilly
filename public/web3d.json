@@ -1,0 +1,194 @@
+{
+ "web3d": 1,
+ "url": "https://bareilly.prahladsingh.in/",
+ "name": "Bareilly 3D",
+ "about": {
+  "en": "My hometown Bareilly in North India. Walk from Jhumka Tiraha to the old Kutubkhana market, take an auto, a bus or a bike, and talk to people on the street."
+ },
+ "place": {
+  "name": "बरेली",
+  "country": "IN",
+  "lat": 28.3637,
+  "lon": 79.415,
+  "timezone": "Asia/Kolkata"
+ },
+ "creator": {
+  "name": "Prahlad Singh",
+  "url": "https://prahladsingh.in"
+ },
+ "age": 0,
+ "style": [
+  "stylized",
+  "low-poly"
+ ],
+ "era": "today",
+ "moment": {
+  "time": "live"
+ },
+ "license": {
+  "code": "All rights reserved, Three.js MIT, Web3D.World SDK Apache 2.0",
+  "data": "OpenStreetMap contributors, ODbL; houses from Google Open Buildings 2.5D Temporal, CC BY 4.0"
+ },
+ "consent": {
+  "by": "Prahlad Singh",
+  "date": "2027-01-01",
+  "terms": 1
+ },
+ "connect": {
+  "map": {
+   "lat": 28.3637,
+   "lon": 79.415,
+   "x": 0,
+   "z": 0,
+   "unit": 1,
+   "north": 0
+  },
+  "area": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      79.32307,
+      28.45928
+     ],
+     [
+      79.50387,
+      28.45928
+     ],
+     [
+      79.50693,
+      28.39075
+     ],
+     [
+      79.50693,
+      28.28255
+     ],
+     [
+      79.34963,
+      28.28255
+     ],
+     [
+      79.34963,
+      28.33665
+     ],
+     [
+      79.32307,
+      28.3619
+     ],
+     [
+      79.32307,
+      28.45928
+     ]
+    ]
+   ]
+  },
+  "check": [
+   {
+    "name": "Jhumka Tiraha",
+    "lat": 28.43831,
+    "lon": 79.34465,
+    "x": -6883.3,
+    "z": -8259.5
+   },
+   {
+    "name": "Phoenix United Mall",
+    "lat": 28.39468,
+    "lon": 79.45656,
+    "x": 4102.6,
+    "z": -3447.3
+   },
+   {
+    "name": "KCMT",
+    "lat": 28.44783,
+    "lon": 79.49599,
+    "x": 7870.1,
+    "z": -9407
+   }
+  ],
+  "arrivals": [
+   {
+    "id": "jhumka",
+    "name": "Jhumka Tiraha",
+    "lat": 28.438493,
+    "lon": 79.34462,
+    "bearing": 165
+   }
+  ],
+  "places": [
+   {
+    "id": "jhumka",
+    "name": "Jhumka Tiraha",
+    "lat": 28.438227,
+    "lon": 79.344784,
+    "radius": 40
+   },
+   {
+    "id": "kutubkhana",
+    "name": "Kutubkhana",
+    "lat": 28.36375,
+    "lon": 79.41496,
+    "radius": 40
+   },
+   {
+    "id": "junction",
+    "name": "Bareilly Junction",
+    "lat": 28.336627,
+    "lon": 79.410998,
+    "radius": 90
+   },
+   {
+    "id": "dargah",
+    "name": "Dargah Ala Hazrat",
+    "lat": 28.36196,
+    "lon": 79.408451,
+    "radius": 50
+   },
+   {
+    "id": "trivati",
+    "name": "Trivati Nath",
+    "lat": 28.375965,
+    "lon": 79.418874,
+    "radius": 60
+   },
+   {
+    "id": "college",
+    "name": "Bareilly College",
+    "lat": 28.355566,
+    "lon": 79.423012,
+    "radius": 100
+   },
+   {
+    "id": "phoenix",
+    "name": "Phoenix United Mall",
+    "lat": 28.394806,
+    "lon": 79.456851,
+    "radius": 90
+   },
+   {
+    "id": "mjpru",
+    "name": "Rohilkhand University",
+    "lat": 28.366094,
+    "lon": 79.45598,
+    "radius": 120
+   },
+   {
+    "id": "bhartaul",
+    "name": "Bhartaul",
+    "lat": 28.342812,
+    "lon": 79.462657,
+    "radius": 100
+   },
+   {
+    "id": "kcmt",
+    "name": "KCMT",
+    "lat": 28.448581,
+    "lon": 79.495283,
+    "radius": 120
+   }
+  ],
+  "can": [
+   "walk"
+  ],
+  "voice": false
+ }
+}

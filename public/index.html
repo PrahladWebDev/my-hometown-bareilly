@@ -88,6 +88,8 @@ h1 small{display:block;font-size:14px;font-weight:500;margin-top:4px}
 import * as THREE from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+// Shown inside Web3D.World: say hello now, join when the city stands. On its own address nothing of this is loaded.
+let w3dT=null;const w3dH=window.parent!==window?import(new URL('web3d-link.js',document.baseURI).href).then(m=>m.hello().then(l=>[m,l])).catch(()=>null):null;
 const $=q=>document.querySelector(q),load=$('#load'),say=(t,w)=>{$('#lt').textContent=t;if(w)load.querySelector('i').style.setProperty('--w',w+'%')};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 async function getCity(){try{return await getCity_()}catch(e){e.why='net';throw e}}
@@ -2287,7 +2289,7 @@ const HO=(()=>{const NB_=1024,RG_=[30,55,90,140,210,320,480,700],HZ=RG_.map(()=>
    const d=cam.getWorldDirection(v3),y=Math.atan2(d.x,d.z)+d.y*3;if(re||Math.abs(Math.atan2(Math.sin(y-yaw),Math.cos(y-yaw)))>.07||fv!=cam.fov*9+cam.aspect){yaw=y;fv=cam.fov*9+cam.aspect;fill()}
    // whole map squares farther away
    for(const q of detail){if(q.tk){q.me.count=R.shadowMap.needsUpdate&&sun.castShadow?q.a.length:0;q.me.visible=q.me.count>0}else if(q.me.visible){const m=q.bb;if(q.mh==null){let h=0;for(const i of q.a)h=Math.max(h,b[i*5+4]/20);q.mh=h}if(hid((m[0]+m[2])/2,(m[1]+m[3])/2,Math.hypot(m[2]-m[0],m[3]-m[1])/2+60,q.mh+1))q.me.visible=false}}}}})();
-function frame(dt){tNr=QS.li>8?300:QS.li>0?210:120;
+function frame(dt){if(w3dT)w3dT(dt);tNr=QS.li>8?300:QS.li>0?210:120;
  if(ride){const t=ride,dx=t.hx-t.lx,dz=t.hz-t.lz;let da=t.ha-t.la;da=Math.atan2(Math.sin(da),Math.cos(da));t.lx=t.hx;t.lz=t.hz;t.la=t.ha;if(fly){t.ly=t.hy||0;fly.b.set(t.hx,5+t.ly,t.hz);fly.d.applyAxisAngle(UP,da)}else{v3.copy(cam.position).sub(C.target).applyAxisAngle(UP,da);C.target.x+=dx;C.target.z+=dz;{const y=(t.hy||0)-(t.ly||0);t.ly=t.hy||0;C.target.y+=y}cam.position.copy(C.target).add(v3)}if(t.tk!=TK.N&&t.u>t.tk.L-2600)ride=null}
  if(fol){const m=fol.o.m,q=m.position;let da=m.rotation.y-fol.h;da=Math.atan2(Math.sin(da),Math.cos(da))*.6;fol.h+=da;const dx=q.x-fol.x,dy=q.y-fol.y,dz=q.z-fol.z;fol.x=q.x;fol.y=q.y;fol.z=q.z;if(fly){fly.b.copy(q);fly.d.applyAxisAngle(UP,da)}else{v3.copy(cam.position).sub(C.target).applyAxisAngle(UP,da);C.target.x+=dx;C.target.y+=dy;C.target.z+=dz;cam.position.copy(C.target).add(v3)}if(!fol.o.on||fol.end()){const e=fol;fol=null;C.target.y=Math.min(C.target.y,60);e.done&&e.done()}}
  if(flr)flTick(dt);else if(tdr)tdTick(dt);else if(drv)drive(dt);else if(wlk)wlk.tick(dt);else nav(dt);
@@ -3179,7 +3181,7 @@ function shareUrl(){const u=new URL(location.origin+location.pathname),w=wlk&&wl
 async function shareIt(b){const url=shareUrl(),x=wlk&&wlk.d?wlk.d.x:drv?drv.x:C.target.x,z=wlk&&wlk.d?wlk.d.z:drv?drv.z:C.target.z,p=nearP(x,z,wlk||drv?160:320),text=p?p[1]+(z<HZ0?', in 3D':', Bareilly, in 3D'):z<HZ0?'This place in Nainital, in 3D':'This place in Bareilly, in 3D',l=b.querySelector('span')||b,o=l==b?EN(b):'',say_=t=>{l.textContent=HI?HX[t]||t:t;b.classList.add('sd');setTimeout(()=>{l.textContent=o&&HI?HX[o]||o:o;b.classList.remove('sd')},1800)};
  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Bareilly 3D',text,url});return}catch(e){if(e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(url);say_('Link copied')}catch(e){prompt(HI?'यह लिंक कॉपी करें':'Copy this link',url)}}
-$('#shb').onclick=e=>shareIt(e.currentTarget);$('#dsh').onclick=e=>shareIt(e.currentTarget);window.__share=shareIt;Object.assign(window.__b,{shareUrl,fesTick,put_:()=>FG.ny});
+$('#shb').onclick=e=>shareIt(e.currentTarget);$('#dsh').onclick=e=>shareIt(e.currentTarget);window.__share=shareIt;Object.assign(window.__b,{MS,shareUrl,fesTick,put_:()=>FG.ny});
 if(AT){const [x,z,a,b_,c_,y=0]=AT,T=QU_.get('t'),hill=z<HZ0,wk_=QU_.get('w')=='1',cl=THREE.MathUtils.clamp;if(QU_.get('ny')){setTime('night');fesSet(['ny'])}else if(/^(eve|night|day)$/.test(T||''))setTime(T);
  (async()=>{if(hill){NTL.load();await NTL.p}const p=nearP(x,z,320),v=wk_?[60,.3,(a||0)+Math.PI]:[cl(a,8,72000),cl(b_||.4,.02,1.45),c_||0];goto([x,z],hGr(x,z)+cl(y||0,0,300),v,300);fin_();if(wk_){await startWalk(hill?undefined:[x,z,a||0]);return}
   card.hidden=false;card.dataset.k='at';card.children[0].textContent=p?p[1]+'  '+p[2]:'Shared place';card.children[1].textContent='Someone sent you here. Drag to look around, or tap Walk to go on foot.'})().catch(e=>console.warn(e));function fin_(){if(fly)fly.t=1}}
@@ -3196,6 +3198,7 @@ const CHK=(()=>{let n=0;for(const q of[...S.children]){if(!q.isMesh||q.isInstanc
   const sz=Math.max(700,g.boundingSphere.radius/8),B=new Map(),a=P.array,ix=I?I.array:null;for(let t=0;t<tc;t++){const i=ix?ix[t*3]:t*3,j=ix?ix[t*3+1]:i+1,k=ix?ix[t*3+2]:i+2,x=(a[i*3]+a[j*3]+a[k*3])/3,z=(a[i*3+2]+a[j*3+2]+a[k*3+2])/3,key=Math.floor(x/sz)*4099+Math.floor(z/sz);let l=B.get(key);if(!l)B.set(key,l=[]);l.push(i,j,k)}
   if(B.size<3||B.size>420)continue;const big=P.count>65535;for(const l of B.values()){const e=new THREE.BufferGeometry();for(const k in g.attributes)e.setAttribute(k,g.attributes[k]);e.setIndex(new THREE.BufferAttribute(big?new Uint32Array(l):new Uint16Array(l),1));let x0=1e9,y0=1e9,z0=1e9,x1=-1e9,y1=-1e9,z1=-1e9;for(const i of l){const x=a[i*3],y=a[i*3+1],z=a[i*3+2];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z}e.boundingSphere=new THREE.Sphere(new THREE.Vector3((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),Math.hypot(x1-x0,y1-y0,z1-z0)/2+4);const m=new THREE.Mesh(e,q.material);m.castShadow=q.castShadow;m.receiveShadow=q.receiveShadow;m.renderOrder=q.renderOrder;m.customDepthMaterial=q.customDepthMaterial;m.layers.mask=q.layers.mask;m.raycast=()=>{};q.add(m);m.updateMatrixWorld(true)}
   q.userData.whole=[g,g.drawRange.count];g.setDrawRange(0,0);q.castShadow=false;n++}return{n,off(v){for(const q of S.children)if(q.userData.whole){q.userData.whole[0].setDrawRange(0,v?Infinity:0);for(const c of q.children)if(c.geometry.boundingSphere&&c.material==q.material)c.visible=!v}}}})();
+w3dH&&w3dH.then(async q=>{if(q)w3dT=await q[0].join(q[1],window.__b,THREE)}).catch(e=>console.warn('Without Web3D.World',e));
 if(!window.__stop)R.setAnimationLoop(t=>{const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;AQ.frame(raw,t);if(window.__stop){R.setAnimationLoop(null);return}frame(dt)});
 }
 </script></body></html>
