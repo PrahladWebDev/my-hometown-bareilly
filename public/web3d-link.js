@@ -62,7 +62,9 @@ body.w3d #wk .pk,body.w3d #drv .pk{max-width:calc(100% - 2 * var(--web3d-corner-
     try { while (last) { const q = last; last = null; await walkAt(...q); } } finally { busy = false; }
   };
   await put(link.arrival);
-  link.on('place', p => { put(p).catch(e => console.warn('web3d place', e)); });
+  // report the new spot at once: on a slow computer the next picture can take seconds, in a background tab it never comes
+  const tell = () => { if (read()) { link.lastPose = -1e3; link.pose(me.x, me.y, me.z, me.dx, me.dz, b.drv ? 'car' : 'walk'); } };
+  link.on('place', p => { put(p).then(tell).catch(e => console.warn('web3d place', e)); });
 
   const presence = createPresence(link, {
     THREE, scene: b.S,
