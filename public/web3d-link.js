@@ -76,7 +76,17 @@ body.w3d #wk .pk,body.w3d #drv .pk{max-width:calc(100% - 2 * var(--web3d-corner-
   if (root) root.userData.kp = 1;                       // stays visible when far parts of the map are hidden
 
   // the portal: about 12 m ahead, a little to the side so that it does not cover the view
-  for (let i = 0; i < 4; i++) b.frame(.02);              // trees, poles and parked bikes around the visitor are placed now
+  // trees, poles and parked bikes around the visitor are placed now. Meanwhile: how long does one picture take?
+  const gl = b.R.getContext(), px1 = new Uint8Array(4);
+  let ms = 1e9;
+  for (let i = 0; i < 4; i++) {
+    const t = performance.now();
+    b.frame(.02);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1);
+    ms = Math.min(ms, performance.now() - t);
+  }
+  // under three pictures a second (no graphics chip): only the near streets are drawn, the rest is in haze
+  b.lite = ms > 330;
   const free = (x, z) => !w.solid(x, z, me.y);
   const way = t => dirOf(link.frame, link.arrival.bearing + t, me.x, me.z);
   const open = ([dx, dz]) => [2, 4, 6, 8, 10, 12, 14, 16].every(d => [-2, 0, 2].every(s => free(me.x + dx * d - dz * s, me.z + dz * d + dx * s)));
@@ -85,7 +95,16 @@ body.w3d #wk .pk,body.w3d #drv .pk{max-width:calc(100% - 2 * var(--web3d-corner-
   presence.placePortal(px, pz, dx, dz, w.ground(px, pz, me.y + .5));
   link.ready();
 
+  let t0 = performance.now(), cost = 0, skip = false, quick = 0;
   return dt => {
+    if (b.lite) {
+      // after each slow picture one turn without drawing, so that clicks and messages do not have to queue
+      const now = performance.now();
+      cost = now - t0; t0 = now; skip = !skip;
+      quick = cost < 60 ? quick + 1 : 0;
+      if (quick > 90) b.lite = false;                     // fast after all: the whole city is back
+      if (skip && cost > 100) return true;
+    }
     if (read()) { lost = 0; link.pose(me.x, me.y, me.z, me.dx, me.dz, b.drv ? 'car' : 'walk'); }
     else if (!busy && (lost += dt) > .6) {              // left walking by some button: back on foot, because travellers need a place to stand
       lost = 0; busy = true;
